@@ -109,6 +109,13 @@ ul.plain li{margin:3px 0}
 .day p{margin:0;font-size:15px}
 .pc{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .pc .plus h4{color:var(--good)} .pc .minus h4{color:var(--coral)}
+.rate{background:var(--sea-soft);border-radius:10px;padding:8px 12px;color:var(--ink)!important;font-size:15px}
+.mapfig{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px}
+.mapfig img{width:100%;height:auto;display:block;border-radius:8px}
+.mapfig figcaption{font-size:12.5px;color:var(--muted);margin-top:4px}
+.pinkey{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;margin:6px 2px 0}
+.pinkey b{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;border-radius:50%;color:#fff;font-size:12px;margin-right:4px}
+.pk-h{background:#c4513a}.pk-b{background:#8c2e60}.pk-a{background:#0f6d74}.pk-s{background:#2f7a3f}
 .src{color:var(--muted);font-size:13.5px;margin-top:10px}
 .region-head{border-top:3px solid var(--sea);padding-top:22px}
 footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:16px;margin-top:40px}
@@ -136,6 +143,7 @@ footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line);paddin
   <h1>어머니와 2월 여행: 하와이·괌·오키나와 비교</h1>
   <p>2027년 2월 19일(금) 출발, 2월 23일(화) 한국 도착. 24일 출근 기준으로 맞췄어요.</p>
   <p>항공은 <b>1인 왕복</b>, 숙소는 <b>침대 2개·바다 보이는 객실 1개</b>의 전체 숙박 총액(세금·리조트 요금 포함)이에요. 달러 기준이고, 2026년 12월 16일 오후(한국 시간)에 확인했어요.</p>
+  <p class="rate"><b>원화 환산:</b> $1 = ₩1,350 (하나은행 매매기준율, 2026-12-16 15:30 서울외환시장 기준). 모든 원화 금액은 이 환율 하나로 계산해 만 원 단위로 반올림했어요.</p>
   <div class="chips"><span class="chip">2/19 ~ 2/23</span><span class="chip">비즈니스석 우선</span><span class="chip">2배드 오션뷰 숙소</span><span class="chip">어르신 걸음 기준 일정</span></div>
 </header>
 
@@ -150,8 +158,8 @@ footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line);paddin
       <tr><th>시차</th><td data-l="하와이">한국보다 19시간 늦음</td><td data-l="괌">한국보다 1시간 빠름</td><td data-l="오키나와">없음</td></tr>
       <tr><th>2월 날씨</th><td data-l="하와이">낮 약 27°C, 아침 약 19°C</td><td data-l="괌">낮 약 30°C, 밤 약 24°C, 건기</td><td data-l="오키나와">낮 약 21°C, 밤 약 16°C, 바람 많음</td></tr>
       <tr><th>좌석</th><td data-l="하와이">가는 편·오는 편 모두 문 달린 1인 스위트 (KE053·KE054)</td><td data-l="괌">누워 가는 좌석 표기(B777)</td><td data-l="오키나와">2/19는 비즈니스석 없음</td></tr>
-      <tr><th>숙소 총액<br><span style="font-weight:400;font-size:13px">2배드 오션뷰 1실</span></th><td data-l="하와이">3박 약 $1,800 ~ 3,950</td><td data-l="괌">4박 약 $1,640 ~ 1,680</td><td data-l="오키나와">4박 약 $1,780 ~ 2,830</td></tr>
-      <tr><th>2명 예상 총액<br><span style="font-weight:400;font-size:13px">항공 2명 + 객실 1개</span></th><td data-l="하와이"><b>약 $10,500 ~ 12,700</b></td><td data-l="괌"><b>약 $3,900</b></td><td data-l="오키나와"><b>약 $3,800 ~ 4,850</b> + 차량</td></tr>
+      <tr><th>숙소 총액<br><span style="font-weight:400;font-size:13px">2배드 오션뷰 1실</span></th><td data-l="하와이">호텔 3박 약 $1,800 ~ 3,950 (약 243만~533만 원)<br>에어비앤비 3박 $481 ~ 1,822 (약 65만~246만 원)</td><td data-l="괌">4박 약 $1,640 ~ 1,680 (약 221만~227만 원)</td><td data-l="오키나와">4박 약 $1,780 ~ 2,830 (약 240만~382만 원)</td></tr>
+      <tr><th>2명 예상 총액<br><span style="font-weight:400;font-size:13px">항공 2명 + 객실 1개</span></th><td data-l="하와이"><b>약 $10,500 ~ 12,700 (약 1,418만~1,714만 원)</b><br>에어비앤비면 약 $9,200 (약 1,242만 원)부터</td><td data-l="괌"><b>약 $3,900 (약 526만 원)</b></td><td data-l="오키나와"><b>약 $3,800 ~ 4,850 (약 513만~655만 원)</b> + 차량</td></tr>
       <tr><th>렌터카</th><td data-l="하와이">와이키키면 필요 없음, 카일루아에 묵으면 필요</td><td data-l="괌">필요 없음</td><td data-l="오키나와">사실상 필요(기사 딸린 차로 대신 가능)</td></tr>
       <tr><th>어머니 부담</th><td data-l="하와이">큼: 긴 비행과 큰 시차, 실제 머무는 날은 사흘</td><td data-l="괌">작음: 짧은 비행, 거의 시차 없음, 가장 따뜻함</td><td data-l="오키나와">비행은 가장 짧지만, 공항에서 차로 1시간 넘게 가고 쌀쌀함</td></tr>
     </tbody>
@@ -182,17 +190,17 @@ footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line);paddin
       <p>가는 편 2/19 인천 20:50 → 호놀룰루 09:40 (7시간 50분), 787-10 문 달린 1인 스위트</p>
       <p>오는 편 2/22 호놀룰루 11:40 → 2/23 인천 17:35 (10시간 55분), 787-10 문 달린 1인 스위트(1-2-1 배열)</p>
       <p>마지막 날 아침 해변 산책을 하고 9시쯤 공항으로 가면 돼요.</p>
-      <p class="price">1인 왕복 $4,360부터</p></div></div>
+      <p class="price">1인 왕복 $4,360 (약 589만 원)부터</p></div></div>
     <div class="opt"><div class="num">2</div><div class="body">
       <h4>KE051 가는 편 + KE054 오는 편</h4>
       <p>가는 편 2/19 인천 22:20 → 호놀룰루 11:10, 787-9 누워 가는 좌석(문 없음)</p>
       <p>도착이 1시간 반 늦어서 체크인 기다리는 시간이 줄어요. 오는 편은 1번과 같아요.</p>
-      <p class="price">1인 왕복 $4,657부터</p></div></div>
+      <p class="price">1인 왕복 $4,657 (약 629만 원)부터</p></div></div>
     <div class="opt"><div class="num">3</div><div class="body">
       <h4>KE053 가는 편 + KE052 오는 편</h4>
       <p>오는 편 2/22 호놀룰루 14:25 → 2/23 인천 20:20. <b>787-9, 2-2-2 배열의 문 없는 좌석</b>이에요. 눕기는 하지만 옆 사람과 나란히 앉는 구조라 KE054보다 덜 아늑해요.</p>
       <p>현지 시간은 3시간 더 생기지만 12시쯤 공항에 가야 해서, 실제로 늘어나는 건 오전 한두 시간이에요.</p>
-      <p class="price">편도 기준 오는 편 $3,299 (왕복 합계는 1번과 비슷할 것으로 보임)</p></div></div>
+      <p class="price">편도 기준 오는 편 $3,299 (약 445만 원 · 왕복 합계는 1번과 비슷할 것으로 보임)</p></div></div>
   </div>
   <div class="note"><p><b>호놀룰루 공항 라운지:</b> 대한항공 비즈니스석은 2터미널 <b>대한항공 KAL 라운지</b>를 써요. 보안 검색 후 D 게이트 쪽, 스타벅스 뒤 1층이에요. 간단한 음식과 음료 위주이고, 샤워실은 확인되지 않았어요.</p></div>
   <p class="src">항공편과 가격: Google 항공권, 12/16 오후 확인. 기종과 좌석: aerolopa 운항표(HNL→서울, 12/15~4/14 매일 운항), 12/16 17시경 확인. 당일 기종 변경 가능성은 있어요. 라운지: airportloungelist.com.</p>
@@ -206,8 +214,8 @@ footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line);paddin
       <h4>할레쿨라니 Halekulani <span class="tag best">추천</span></h4>
       <span class="room">Ocean View Twins · 트윈 침대 2개 · 39㎡ · 발코니</span>
       <p>와이키키 해변 바로 앞, 평점 4.7로 가장 높아요. 조용하고, 리조트 요금이 없어요.</p>
-      <p class="price">3박 총액 $3,949.56 (객실 $3,327 + 세금 $622.56)</p>
-      <p class="meta">바다가 일부만 보이는 Partial Ocean View Twins는 약 $3,508. 도착 72시간 전부터 취소하면 1박 요금. 확인: 할레쿨라니 공식 예약 페이지, 12/16 17시경(한국 시간). <a href="https://www.google.com/maps/search/?api=1&query=Halekulani+Hotel+Honolulu">Google 지도에서 보기</a></p>
+      <p class="price">3박 총액 $3,949.56 (약 533만 원 · 객실 $3,327 + 세금 $622.56)</p>
+      <p class="meta">바다가 일부만 보이는 Partial Ocean View Twins는 약 $3,508 (약 474만 원). 도착 72시간 전부터 취소하면 1박 요금. 확인: 할레쿨라니 공식 예약 페이지, 12/16 17시경(한국 시간). <a href="https://www.google.com/maps/search/?api=1&query=Halekulani+Hotel+Honolulu">Google 지도에서 보기</a></p>
       </div></div></div>
     <div class="opt"><div class="num">2</div><div class="body stay">
       <figure><img src="img/hi-royal.jpg" alt="로열 하와이안 외관" loading="lazy"><figcaption>사진: Marriott 공식 사이트</figcaption></figure>
@@ -215,8 +223,8 @@ footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line);paddin
       <h4>로열 하와이안 The Royal Hawaiian</h4>
       <span class="room">Mailani Tower Ocean · 퀸 침대 2개 · 바다 정면 · 발코니</span>
       <p>분홍색 외관의 역사 깊은 해변 호텔. 쇼핑가와 가까워 걷기 편해요.</p>
-      <p class="price">3박 총액 약 $3,590 (1박 $956 + 리조트 요금 $52, 세금 포함)</p>
-      <p class="meta">2인 조식과 매일 $100 크레딧이 붙은 센테니얼 패키지는 약 $3,105. 2/16까지 무료 취소. 확인: Marriott 공식 사이트, 12/16 17시경(한국 시간). <a href="https://www.google.com/maps/search/?api=1&query=The+Royal+Hawaiian+Waikiki">Google 지도에서 보기</a></p>
+      <p class="price">3박 총액 약 $3,590 (약 485만 원 · 1박 $956 + 리조트 요금 $52, 세금 포함)</p>
+      <p class="meta">2인 조식과 매일 $100 (약 14만 원) 크레딧이 붙은 센테니얼 패키지는 약 $3,105 (약 419만 원). 2/16까지 무료 취소. 확인: Marriott 공식 사이트, 12/16 17시경(한국 시간). <a href="https://www.google.com/maps/search/?api=1&query=The+Royal+Hawaiian+Waikiki">Google 지도에서 보기</a></p>
       </div></div></div>
     <div class="opt"><div class="num">3</div><div class="body stay">
       <figure><img src="img/hi-moana.jpg" alt="모아나 서프라이더 외관" loading="lazy"><figcaption>사진: Marriott 공식 사이트</figcaption></figure>
@@ -224,16 +232,17 @@ footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line);paddin
       <h4>모아나 서프라이더 Moana Surfrider</h4>
       <span class="room">Surfrider Oceanfront · 퀸 침대 2개 · 바다 정면 · 리모델링 객실</span>
       <p>와이키키 한가운데 해변 호텔, 1901년에 지은 건물이에요.</p>
-      <p class="price">3박 총액 약 $3,284 (1박 $868 + 리조트 요금 $54, 세금 포함)</p>
-      <p class="meta">기간 한정 특가 요금(1박 $464)이면 약 $1,845. 특가 조건은 예약 화면에서 확인이 필요해요. 2/16까지 무료 취소. 확인: Marriott 공식 사이트, 12/16 17시경(한국 시간). <a href="https://www.google.com/maps/search/?api=1&query=Moana+Surfrider+Westin+Waikiki">Google 지도에서 보기</a></p>
+      <p class="price">3박 총액 약 $3,284 (약 443만 원 · 1박 $868 + 리조트 요금 $54, 세금 포함)</p>
+      <p class="meta">기간 한정 특가 요금(1박 $464)이면 약 $1,845 (약 249만 원). 특가 조건은 예약 화면에서 확인이 필요해요. 2/16까지 무료 취소. 확인: Marriott 공식 사이트, 12/16 17시경(한국 시간). <a href="https://www.google.com/maps/search/?api=1&query=Moana+Surfrider+Westin+Waikiki">Google 지도에서 보기</a></p>
       </div></div></div>
   </div>
   <p class="src">세금은 하와이 숙박세 합계 18.712%로 계산했어요. Marriott 두 곳의 리조트 요금에도 같은 세율을 붙였어요.</p>
 
-  <h3>숙소: 카일루아 해변 에어비앤비 (2/19~2/22, 3박)</h3>
+  <h3>숙소: 해변 에어비앤비 (2/19~2/22, 3박)</h3>
   <div class="note">
-    <p><b>오아후 단기 숙박 규칙:</b> 와이키키 같은 리조트 구역 밖에서 30일 미만으로 빌려주는 집은 시(市) 허가(NUC 등)가 있어야 합법이에요. 그래서 허가번호가 적힌 곳만 넣었어요.</p>
-    <p><b>위치:</b> 카일루아는 와이키키에서 차로 약 30분, 공항에서도 30~40분이에요. 여기 묵으면 렌터카나 기사 딸린 차가 필요해요.</p>
+    <p><b>오아후 단기 숙박 규칙:</b> 와이키키 같은 리조트 구역 밖에서 30일 미만으로 빌려주는 집은 시(市) 허가(NUC)가 있어야 합법이에요. 그래서 숙소 페이지에 허가·등록번호가 적힌 곳만 넣었어요.</p>
+    <p><b>위치:</b> A·B는 카일루아(와이키키에서 차로 약 30분, 공항에서 30~40분)라 렌터카나 기사 딸린 차가 필요해요. C·D는 와이키키 안이라 차 없이 다닐 수 있어요.</p>
+    <p><b>금액:</b> 에어비앤비가 "모든 수수료 포함"으로 보여준 3박 총액이에요. 확인: Airbnb, 12/16 17시 40분경(한국 시간), 로그인·예약 없이 확인.</p>
   </div>
   <div class="opts">
     <div class="opt"><div class="num a">A</div><div class="body stay">
@@ -243,49 +252,44 @@ footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line);paddin
       <span class="room">킹 침대 1개 + 다락 싱글 침대 1개 · 옆 데크에서 집들 사이로 바다가 보임</span>
       <p>카일루아 북쪽 조용한 카이말리노 동네, 바다 바로 앞 집의 독립 공간이에요. 60피트 해수 수영장, 에어컨, 세탁기, 무료 주차, 간이 주방. 평점 4.79(후기 202개), 최대 2명.</p>
       <p>포트 하세 해변까지 걸어서 약 10분, 카일루아 비치와 시내는 차로 몇 분이에요. 집 앞 해안은 바위라 바로 들어가 수영하긴 어려워요.</p>
-      <p class="price">3박 총액 $1,822 (1박 $607.33 × 3, 에어비앤비가 "모든 수수료 포함"으로 표시)</p>
+      <p class="price">3박 총액 $1,822 (약 246만 원 · 1박 $607.33 × 3, 에어비앤비가 "모든 수수료 포함"으로 표시)</p>
       <p class="meta"><b>허가:</b> 시 단기임대 허가(NUC) 번호가 숙소 설명에 적혀 있어요. <b>아쉬운 점:</b> 방 자체는 산 쪽을 보고 바다는 일부만 보여요. 두 번째 침대가 머리 위 다락에 있어 어머니가 쓰시긴 어려워요. 세금이 따로 붙는지는 예약 직전 화면에서 확인이 필요해요. 확인: Airbnb, 12/16 17시 반경(한국 시간). <a href="https://www.airbnb.com/rooms/6302745">숙소 페이지</a> · <a href="https://www.google.com/maps/search/?api=1&query=Kaimalino+Kailua+HI">Google 지도에서 보기(동네 위치)</a></p>
       </div></div></div>
+    <div class="opt"><div class="num a">B</div><div class="body stay">
+      <figure><img src="img/hi-airbnb-labella.jpg" alt="카일루아 B&B 침실" loading="lazy"><figcaption>사진: Airbnb 숙소 페이지</figcaption></figure>
+      <div>
+      <h4>카일루아 B&B 스위트 (조식 포함)</h4>
+      <span class="room">퀸 침대 1개 + 작은 더블 침대 1개 · 정원·산 쪽 전망, <b>바다는 안 보여요</b></span>
+      <p>카일루아 남쪽 주택가의 허가받은 B&B 독립 스위트예요. 매일 아침 조식이 나오고, 무료 주차, 에어컨. 평점 4.96(후기 141개), 슈퍼호스트.</p>
+      <p>오네아와·캐슬 비치까지 걸어서 6~8분(호스트 설명), 카일루아 비치까지 약 10분이에요.</p>
+      <p class="price">3박 총액 $1,781 (약 240만 원 · 평소 $2,498에서 할인)</p>
+      <p class="meta"><b>허가:</b> NUC 허가번호와 등록번호가 숙소 설명에 있어요. <b>어머니께 좋은 점:</b> 화장실·샤워에 손잡이, 문턱 없는 샤워. <b>아쉬운 점:</b> 기본 최소 4박이라 3박은 호스트 확인이 필요하고, 체크아웃 10시, 짐 보관이 안 돼요. 오늘은 결제 없이 무료 취소 가능. <a href="https://www.airbnb.com/rooms/639468222412412719">숙소 페이지</a> · <a href="https://www.google.com/maps/search/?api=1&query=Oneawa+Beach+Kailua+HI">Google 지도에서 보기(동네 위치)</a></p>
+      </div></div></div>
+    <div class="opt"><div class="num a">C</div><div class="body stay">
+      <figure><img src="img/hi-airbnb-waikiki-ocean.jpg" alt="와이키키 콘도 발코니에서 본 바다" loading="lazy"><figcaption>사진: Airbnb 숙소 페이지</figcaption></figure>
+      <div>
+      <h4>와이키키 고층 콘도 (발코니 바다 전망)</h4>
+      <span class="room">킹 침대 1개 + 거실 퀸 <b>소파베드</b> · 발코니에서 바다 일부와 다이아몬드 헤드</span>
+      <p>와이키키 동쪽 파오아칼라니 거리의 고층 1베드룸이에요. 와이키키 해변까지 걸어서 4~5분. 수영장, 에어컨, 무료 주차, 청소비·리조트 요금 없음. 평점 4.96(후기 134개), 슈퍼호스트.</p>
+      <p class="price">3박 총액 $885 (약 119만 원 · 평소 $1,108에서 할인)</p>
+      <p class="meta"><b>허가:</b> 와이키키 리조트 구역 단기임대 허가(TVU)와 등록번호가 있어요. <b>아쉬운 점:</b> 두 번째 침대는 거실 소파베드예요. 2/14 전까지 무료 취소. <a href="https://www.airbnb.com/rooms/873959360029918747">숙소 페이지</a> · <a href="https://www.google.com/maps/search/?api=1&query=Paoakalani+Ave+Honolulu+HI">Google 지도에서 보기(거리 위치)</a></p>
+      </div></div></div>
+    <div class="opt"><div class="num a">D</div><div class="body stay">
+      <figure><img src="img/hi-airbnb-waikiki-studio.jpg" alt="와이키키 스튜디오 더블 침대 2개" loading="lazy"><figcaption>사진: Airbnb 숙소 페이지</figcaption></figure>
+      <div>
+      <h4>와이키키 고층 스튜디오 (가장 저렴)</h4>
+      <span class="room">더블 침대 2개 · 고층, 다이아몬드 헤드와 바다 일부·알라와이 운하 전망</span>
+      <p>와이키키 서쪽 호텔 건물(건물 안에 수플레 팬케이크 집 크림팟이 있어요)의 약 22㎡ 스튜디오예요. 24시간 경비, 수영장, 간이 주방. 평점 4.78(후기 202개).</p>
+      <p>해변까지 걸어서 약 10분, 쇼핑가 7분이에요.</p>
+      <p class="price">3박 총액 $481 (약 65만 원 · 평소 $579에서 할인)</p>
+      <p class="meta"><b>허가:</b> 등록번호와 세금번호가 숙소 설명에 있어요(리조트 구역이라 NUC 불필요). <b>아쉬운 점:</b> 방이 작고, 창문형 에어컨이 시끄러울 수 있고, 현관문을 옆 집과 같이 써요. 주차는 하루 $45 (약 6만 1천 원) 별도. <a href="https://www.airbnb.com/rooms/24408498">숙소 페이지</a> · <a href="https://www.google.com/maps/search/?api=1&query=Cream+Pot+Waikiki">Google 지도에서 보기(건물 근처)</a></p>
+      </div></div></div>
   </div>
-  <p class="src">카일루아에서 2/19~2/22에 침대 2개 이상으로 비어 있는 집은 이곳 포함 4곳뿐이었고, 나머지는 해변 앞이 아니거나 허가번호를 확인할 수 없었어요. 정확한 주소는 예약 후에 알려줘서 지도에는 동네 위치로 찍었어요. 카일루아는 하루만 묵고 나머지는 와이키키 호텔에서 지내는 식도 가능해요.</p>
+  <p class="src">카일루아에서 2/19~2/22에 침대 2개 이상인 독채는 A·B 두 곳뿐이었어요. 라니카이에는 허가번호가 있고 비어 있는 집이 없었어요. 코올리나 메리어트 타임셰어(2베드룸, 3박 $3,267, 약 441만 원)도 봤지만 등록번호가 "면제"로만 적혀 있고 바다 전망이 보장되지 않아 뺐어요. 어머니께는 손잡이가 있는 B, 와이키키라면 C를 권해요. 카일루아는 하루만 묵고 나머지는 와이키키에서 지내는 식도 가능해요.</p>
 
   <h3>지도</h3>
-  <div class="maps">
-    <div class="card" style="padding:10px"><svg class="map" viewBox="0 0 640 420" role="img" aria-label="오아후 숙소와 주요 장소 약도" xmlns="http://www.w3.org/2000/svg">
-<rect x="1" y="1" width="638" height="418" rx="14" class="mbg"/>
-<line x1="139.0" y1="258.6" x2="304.8" y2="334.9" class="mroute"/>
-<text x="221.9" y="290.7" class="mrt" text-anchor="middle">차로 약 30분</text>
-<line x1="304.8" y1="334.9" x2="480.2" y2="113.1" class="mroute"/>
-<text x="392.5" y="218.0" class="mrt" text-anchor="middle">차로 약 30분</text>
-<circle cx="139.0" cy="258.6" r="13" class="pin-air"/><text x="139.0" y="263.6" class="pnum" text-anchor="middle">✈</text>
-<text x="139.0" y="289.6" class="mlbl" text-anchor="middle">호놀룰루 공항</text>
-<circle cx="304.8" cy="334.9" r="13" class="pin-stay"/><text x="304.8" y="339.9" class="pnum" text-anchor="middle">H</text>
-<text x="304.8" y="365.9" class="mlbl" text-anchor="middle">와이키키 호텔 1·2·3</text>
-<circle cx="347.8" cy="360.0" r="7" class="pin-sight"/>
-<text x="358.8" y="365.0" class="mlbl" text-anchor="start">다이아몬드 헤드</text>
-<circle cx="480.2" cy="113.1" r="7" class="pin-sight"/>
-<text x="469.2" y="118.1" class="mlbl" text-anchor="end">카일루아 비치</text>
-<circle cx="501.0" cy="122.1" r="7" class="pin-sight"/>
-<text x="501.0" y="147.1" class="mlbl" text-anchor="middle">라니카이 비치</text>
-<circle cx="456.4" cy="60.0" r="13" class="pin-stay"/><text x="456.4" y="65.0" class="pnum" text-anchor="middle">A</text>
-<text x="439.4" y="65.0" class="mlbl" text-anchor="end">에어비앤비 A (대략 위치)</text>
-<g class="mscale"><line x1="20" y1="398" x2="103.0" y2="398"/><line x1="20" y1="393" x2="20" y2="403"/><line x1="103.0" y1="393" x2="103.0" y2="403"/><text x="111.0" y="403">5 km</text></g>
-<text x="622" y="403" class="mnorth" text-anchor="end">↑ 북쪽</text>
-</svg></div>
-    <div class="card" style="padding:10px"><svg class="map" viewBox="0 0 640 200" role="img" aria-label="와이키키 호텔 3곳 위치" xmlns="http://www.w3.org/2000/svg">
-<rect x="1" y="1" width="638" height="198" rx="14" class="mbg"/>
-<circle cx="234.4" cy="70.0" r="13" class="pin-stay"/><text x="234.4" y="75.0" class="pnum" text-anchor="middle">1</text>
-<text x="234.4" y="49.0" class="mlbl" text-anchor="middle">할레쿨라니</text>
-<circle cx="311.4" cy="94.6" r="13" class="pin-stay"/><text x="311.4" y="99.6" class="pnum" text-anchor="middle">2</text>
-<text x="311.4" y="73.6" class="mlbl" text-anchor="middle">로열 하와이안</text>
-<circle cx="405.6" cy="130.0" r="13" class="pin-stay"/><text x="405.6" y="135.0" class="pnum" text-anchor="middle">3</text>
-<text x="405.6" y="109.0" class="mlbl" text-anchor="middle">모아나 서프라이더</text>
-<g class="mscale"><line x1="20" y1="178" x2="105.6" y2="178"/><line x1="20" y1="173" x2="20" y2="183"/><line x1="105.6" y1="173" x2="105.6" y2="183"/><text x="113.6" y="183">250 m</text></g>
-<text x="622" y="183" class="mnorth" text-anchor="end">↑ 북쪽</text>
-<text x="320.0" y="183" class="mnote" text-anchor="middle">세 곳 모두 와이키키 해변 바로 앞(바다는 아래쪽)</text>
-</svg></div>
-  </div>
-  <div class="legend"><span><i style="background:var(--coral)"></i>숙소</span><span><i style="background:var(--sea)"></i>공항</span><span><i style="background:var(--good)"></i>해변·명소</span><span>약도라 거리와 방향은 대략이에요. 정확한 위치는 각 숙소의 "Google 지도에서 보기"로 확인하세요.</span></div>
+  <div class="maps"><h4 style="margin:4px 0">오아후 전체</h4><figure class="mapfig"><img src="img/map-oahu.jpg" alt="오아후 지도: 공항, 와이키키, 카일루아 숙소 위치" loading="lazy"><figcaption>지도: © OpenStreetMap contributors</figcaption></figure><div class="pinkey"><span><b class="pk-a">✈</b>호놀룰루 공항</span><span><b class="pk-h">W</b>와이키키 (호텔 1~3, 에어비앤비 C·D)</span><span><b class="pk-b">A</b>카일루아 에어비앤비 A</span><span><b class="pk-b">B</b>카일루아 에어비앤비 B</span><span><b class="pk-s">★</b>카일루아 비치</span></div><h4 style="margin:14px 0 4px">와이키키 확대</h4><figure class="mapfig"><img src="img/map-waikiki.jpg" alt="와이키키 지도: 호텔 3곳 위치" loading="lazy"><figcaption>지도: © OpenStreetMap contributors</figcaption></figure><div class="pinkey"><span><b class="pk-h">1</b>할레쿨라니</span><span><b class="pk-h">2</b>로열 하와이안</span><span><b class="pk-h">3</b>모아나 서프라이더</span></div></div>
+  <p class="src">에어비앤비는 정확한 주소를 예약 후에 알려줘서 A·B는 동네 위치, C·D는 와이키키 안 대략 위치예요.</p>
 
   <div class="grid2" style="margin-top:16px">
     <div class="card"><h4>2월 날씨</h4><p>낮 약 27°C, 아침저녁 약 19°C. 비는 가끔 짧게 와요. 바다 수영도 가능해요. 저녁엔 얇은 겉옷이 필요해요.</p></div>
@@ -319,11 +323,11 @@ footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line);paddin
       <p>가는 편 KE415 2/19 인천 09:50 → 괌 15:05 (4시간 15분)</p>
       <p>오는 편 2/23 괌 16:50 → 인천 20:40 (4시간 50분)</p>
       <p>밤 비행이 없어서 어머니 몸이 가장 편해요. 마지막 날 오전도 쓸 수 있어요.</p>
-      <p class="price">1인 왕복 $1,123부터</p></div></div>
+      <p class="price">1인 왕복 $1,123 (약 152만 원)부터</p></div></div>
     <div class="opt"><div class="num">2</div><div class="body">
       <h4>저녁 출발 + 오후 귀국</h4>
       <p>가는 편 KE417 2/19 인천 19:45 → 괌 2/20 01:00. 새벽 1시 도착이라 첫날 밤이 짧아요.</p>
-      <p class="price">1인 왕복 $1,072부터</p></div></div>
+      <p class="price">1인 왕복 $1,072 (약 145만 원)부터</p></div></div>
     <div class="opt"><div class="num">3</div><div class="body">
       <h4>아침 출발 + 새벽 귀국</h4>
       <p>오는 편 2/23 괌 02:40 → 인천 06:30. 2/22 밤을 공항에서 보내는 셈이라 어르신께는 권하지 않아요.</p>
@@ -340,8 +344,8 @@ footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line);paddin
       <h4>츠바키 타워 The Tsubaki Tower <span class="tag best">추천</span></h4>
       <span class="room">Double Room with Two Double Beds · 더블 침대 2개 · 바다 전망 · 45㎡</span>
       <p>투몬 해변 앞 5성급, 괌에서 가장 새 고급 호텔이에요. 평점 4.6. 수영장, 조식, 깨끗함은 칭찬이 많아요. 주차 무료.</p>
-      <p class="price">4박 총액 약 $1,680</p>
-      <p class="meta">라운지가 포함된 카멜리아 클럽 객실은 약 $2,177. 2/12까지 무료 취소. 확인: Booking.com, 12/16 17시경(한국 시간). <a href="https://www.google.com/maps/search/?api=1&query=The+Tsubaki+Tower+Guam">Google 지도에서 보기</a></p>
+      <p class="price">4박 총액 약 $1,680 (약 227만 원)</p>
+      <p class="meta">라운지가 포함된 카멜리아 클럽 객실은 약 $2,177 (약 294만 원). 2/12까지 무료 취소. 확인: Booking.com, 12/16 17시경(한국 시간). <a href="https://www.google.com/maps/search/?api=1&query=The+Tsubaki+Tower+Guam">Google 지도에서 보기</a></p>
       </div></div></div>
     <div class="opt"><div class="num">2</div><div class="body stay">
       <figure><img src="img/gu-dusit.jpg" alt="두짓타니 괌 객실" loading="lazy"><figcaption>사진: Booking.com 숙소 페이지</figcaption></figure>
@@ -349,7 +353,7 @@ footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line);paddin
       <h4>두짓타니 괌 리조트 Dusit Thani</h4>
       <span class="room">Premier Oceanfront Twin · 트윈 침대 2개 · 바다 정면 · 43㎡</span>
       <p>투몬 중심 해변 5성급, 평점 4.5. 쇼핑몰과 붙어 있어 걷기 편해요. 조식 별도.</p>
-      <p class="price">4박 총액 약 $1,644 ($1,481 + 세금 11%)</p>
+      <p class="price">4박 총액 약 $1,644 (약 222만 원 · $1,481 + 세금 11%)</p>
       <p class="meta">2/16까지 무료 취소. 확인: Booking.com, 12/16 17시경(한국 시간). <a href="https://www.google.com/maps/search/?api=1&query=Dusit+Thani+Guam+Resort">Google 지도에서 보기</a></p>
       </div></div></div>
     <div class="opt"><div class="num">3</div><div class="body stay">
@@ -358,37 +362,15 @@ footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line);paddin
       <h4>하얏트 리젠시 괌 Hyatt Regency</h4>
       <span class="room">2 Double Beds Ocean Front Deluxe · 더블 침대 2개 · 바다 정면</span>
       <p>해변 앞 대형 리조트, 평점 4.3. 정원과 수영장이 넓고 차분해요.</p>
-      <p class="price">4박 총액 약 $1,643 ($370 × 4 + 세금 11%)</p>
+      <p class="price">4박 총액 약 $1,643 (약 222만 원 · $370 × 4 + 세금 11%)</p>
       <p class="meta">리조트 요금은 화면에 나오지 않아 예약 단계에서 확인이 필요해요. 도착 3일 전까지 무료 취소, 이후 1박 요금. 확인: Hyatt 공식 사이트, 12/16 17시경(한국 시간). <a href="https://www.google.com/maps/search/?api=1&query=Hyatt+Regency+Guam">Google 지도에서 보기</a></p>
       </div></div></div>
   </div>
   <p class="src">2월은 성수기라 일찍 잡을수록 좋아요.</p>
 
   <h3>지도</h3>
-  <div class="maps"><div class="card" style="padding:10px"><svg class="map" viewBox="0 0 640 440" role="img" aria-label="괌 숙소와 주요 장소 약도" xmlns="http://www.w3.org/2000/svg">
-<rect x="1" y="1" width="638" height="438" rx="14" class="mbg"/>
-<line x1="333.0" y1="390.0" x2="333.9" y2="197.2" class="mroute"/>
-<text x="333.4" y="287.6" class="mrt" text-anchor="middle">차로 약 15분</text>
-<circle cx="333.0" cy="390.0" r="13" class="pin-air"/><text x="333.0" y="395.0" class="pnum" text-anchor="middle">✈</text>
-<text x="350.0" y="395.0" class="mlbl" text-anchor="start">괌 공항</text>
-<circle cx="371.2" cy="142.1" r="13" class="pin-stay"/><text x="371.2" y="147.1" class="pnum" text-anchor="middle">1</text>
-<text x="388.2" y="147.1" class="mlbl" text-anchor="start">츠바키 타워</text>
-<line x1="367.3" y1="196.8" x2="389.3" y2="192.8" class="mlead"/><circle cx="367.3" cy="196.8" r="3" class="mdot"/>
-<circle cx="389.3" cy="192.8" r="13" class="pin-stay"/><text x="389.3" y="197.8" class="pnum" text-anchor="middle">2</text>
-<text x="406.3" y="197.8" class="mlbl" text-anchor="start">두짓타니</text>
-<line x1="363.4" y1="204.2" x2="393.4" y2="226.2" class="mlead"/><circle cx="363.4" cy="204.2" r="3" class="mdot"/>
-<circle cx="393.4" cy="226.2" r="13" class="pin-stay"/><text x="393.4" y="231.2" class="pnum" text-anchor="middle">3</text>
-<text x="410.4" y="231.2" class="mlbl" text-anchor="start">하얏트 리젠시</text>
-<circle cx="333.9" cy="197.2" r="7" class="pin-sight"/>
-<text x="322.9" y="202.2" class="mlbl" text-anchor="end">투몬 비치</text>
-<circle cx="268.8" cy="271.5" r="7" class="pin-sight"/>
-<text x="257.8" y="276.5" class="mlbl" text-anchor="end">이파오 비치</text>
-<circle cx="348.8" cy="50.0" r="7" class="pin-sight"/>
-<text x="337.8" y="55.0" class="mlbl" text-anchor="end">사랑의 절벽</text>
-<g class="mscale"><line x1="20" y1="418" x2="81.9" y2="418"/><line x1="20" y1="413" x2="20" y2="423"/><line x1="81.9" y1="413" x2="81.9" y2="423"/><text x="89.9" y="423">1 km</text></g>
-<text x="622" y="423" class="mnorth" text-anchor="end">↑ 북쪽</text>
-</svg></div></div>
-  <div class="legend"><span><i style="background:var(--coral)"></i>숙소</span><span><i style="background:var(--sea)"></i>공항</span><span><i style="background:var(--good)"></i>해변·명소</span><span>세 호텔 모두 투몬 해변을 따라 걸어서 5~10분 거리예요.</span></div>
+  <div class="maps"><h4 style="margin:4px 0">괌 공항과 투몬</h4><figure class="mapfig"><img src="img/map-guam.jpg" alt="괌 지도: 공항과 투몬 호텔 지역" loading="lazy"><figcaption>지도: © OpenStreetMap contributors</figcaption></figure><div class="pinkey"><span><b class="pk-a">✈</b>괌 공항</span><span><b class="pk-h">H</b>투몬 호텔 3곳</span><span><b class="pk-s">★</b>사랑의 절벽</span></div><h4 style="margin:14px 0 4px">투몬 확대</h4><figure class="mapfig"><img src="img/map-tumon.jpg" alt="투몬 지도: 호텔 3곳 위치" loading="lazy"><figcaption>지도: © OpenStreetMap contributors</figcaption></figure><div class="pinkey"><span><b class="pk-h">1</b>츠바키 타워</span><span><b class="pk-h">2</b>두짓 비치</span><span><b class="pk-h">3</b>하얏트 리젠시</span></div></div>
+  <p class="src">공항에서 투몬까지 차로 약 15분, 세 호텔은 투몬 해변을 따라 걸어서 5~10분 거리예요.</p>
 
   <div class="grid2" style="margin-top:16px">
     <div class="card"><h4>2월 날씨</h4><p>낮 약 30°C, 밤 약 24°C. 건기라 비가 적어요. 바다와 수영장 모두 따뜻해요. 햇볕이 강해서 모자와 선크림이 필요해요.</p></div>
@@ -422,17 +404,17 @@ footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line);paddin
       <h4>가는 편 일반석 + 오는 편 비즈니스 <span class="tag best">추천</span></h4>
       <p>가는 편 2/19 인천 08:30 → 나하 11:00 (일반석, 2시간 반)</p>
       <p>오는 편 KE2150 2/23 나하 18:45 → 인천 21:10 (비즈니스, A321neo)</p>
-      <p class="price">편도 합계 약 $1,005 ($368 + $637)</p>
+      <p class="price">편도 합계 약 $1,005 (약 136만 원 · $368 + $637)</p>
       <p class="meta">오는 편은 Google에 "누워 가는 좌석"으로 나오지만 소형기라 실제 좌석은 확인이 필요해요.</p></div></div>
     <div class="opt"><div class="num">2</div><div class="body">
       <h4>하루 늦게 비즈니스 왕복 (3박)</h4>
       <p>가는 편 2/20 인천 08:30 → 나하 11:00 (비즈니스) + 오는 편 위와 같음</p>
-      <p class="price">편도 합계 약 $1,153 ($516 + $637)</p>
-      <p class="meta">대신 현지 하루가 줄어요. 2/20 14:50 출발편은 $416이에요.</p></div></div>
+      <p class="price">편도 합계 약 $1,153 (약 156만 원 · $516 + $637)</p>
+      <p class="meta">대신 현지 하루가 줄어요. 2/20 14:50 출발편은 $416 (약 56만 원)이에요.</p></div></div>
     <div class="opt"><div class="num">3</div><div class="body">
       <h4>일찍 돌아오는 편</h4>
       <p>오는 편 2/23 나하 12:00 → 인천 14:20 (비즈니스)</p>
-      <p class="price">오는 편 $896</p>
+      <p class="price">오는 편 $896 (약 121만 원)</p>
       <p class="meta">다음 날 출근 전에 여유가 있어요. 마지막 날 관광은 거의 못 해요.</p></div></div>
   </div>
   <p class="src">Google 항공권, 12/16 오후 확인. 진에어, 제주항공 등 저비용 항공사 직항도 2시간 20분~35분대로 있어요. Google은 지금 가격이 "평소보다 높다"고 표시했어요.</p>
@@ -446,8 +428,8 @@ footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line);paddin
       <h4>할레쿨라니 오키나와 (온나) <span class="tag best">추천</span></h4>
       <span class="room">Premier Ocean View Twin · 트윈 침대 2개 · 바다 전망 · 50㎡</span>
       <p>하와이 할레쿨라니의 자매 호텔, 평점 9.4/10. 인부 해변까지 걸어서 2분. 공항에서 차로 약 1시간.</p>
-      <p class="price">4박 총액 약 $2,155 ($1,959 + 소비세 10%, 조식 별도)</p>
-      <p class="meta">조식 1인 약 $40. 2/12까지 무료 취소. 확인: Booking.com, 12/16 17시경(한국 시간). <a href="https://www.google.com/maps/search/?api=1&query=Halekulani+Okinawa">Google 지도에서 보기</a></p>
+      <p class="price">4박 총액 약 $2,155 (약 291만 원 · $1,959 + 소비세 10%, 조식 별도)</p>
+      <p class="meta">조식 1인 약 $40 (약 5만 4천 원). 2/12까지 무료 취소. 확인: Booking.com, 12/16 17시경(한국 시간). <a href="https://www.google.com/maps/search/?api=1&query=Halekulani+Okinawa">Google 지도에서 보기</a></p>
       </div></div></div>
     <div class="opt"><div class="num">2</div><div class="body stay">
       <figure><img src="img/ok-busena.jpg" alt="더 부세나 테라스 전경" loading="lazy"><figcaption>사진: Booking.com 숙소 페이지</figcaption></figure>
@@ -455,7 +437,7 @@ footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line);paddin
       <h4>더 부세나 테라스 (나고)</h4>
       <span class="room">Deluxe Elegant Ocean Front · 트윈 침대 2개 · 바다 정면 · 43㎡ · 조식 포함</span>
       <p>오키나와 대표 해변 리조트, 평점 8.9/10. 전용 해변이 있고, 바다 속 전망 시설이 리조트 안에 있어요. 공항에서 차로 약 75분.</p>
-      <p class="price">4박 총액 약 $1,782 ($1,620 + 소비세 10%, 조식 포함)</p>
+      <p class="price">4박 총액 약 $1,782 (약 241만 원 · $1,620 + 소비세 10%, 조식 포함)</p>
       <p class="meta">2/12까지 무료 취소. 확인: Booking.com, 12/16 17시경(한국 시간). <a href="https://www.google.com/maps/search/?api=1&query=The+Busena+Terrace+Nago">Google 지도에서 보기</a></p>
       </div></div></div>
     <div class="opt"><div class="num">3</div><div class="body stay">
@@ -464,47 +446,14 @@ footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line);paddin
       <h4>리츠칼튼 오키나와 (나고)</h4>
       <span class="room">Bay Deluxe Room · 풀 침대 2개 · 탁 트인 바다 전망 · 45㎡</span>
       <p>골프장 옆 언덕 위 조용한 호텔, 평점 8.9/10. 객실이 적어 차분하고 스파가 좋아요. 해변 앞은 아니고 해변까지 차로 약 5분.</p>
-      <p class="price">4박 총액 약 $2,833 ($2,575 + 소비세 10%)</p>
-      <p class="meta">일반 Deluxe Room은 약 $2,516. 2/12까지 무료 취소. 공항에서 차로 약 1시간. 확인: Booking.com, 12/16 17시경(한국 시간). <a href="https://www.google.com/maps/search/?api=1&query=The+Ritz-Carlton+Okinawa">Google 지도에서 보기</a></p>
+      <p class="price">4박 총액 약 $2,833 (약 382만 원 · $2,575 + 소비세 10%)</p>
+      <p class="meta">일반 Deluxe Room은 약 $2,516 (약 340만 원). 2/12까지 무료 취소. 공항에서 차로 약 1시간. 확인: Booking.com, 12/16 17시경(한국 시간). <a href="https://www.google.com/maps/search/?api=1&query=The+Ritz-Carlton+Okinawa">Google 지도에서 보기</a></p>
       </div></div></div>
   </div>
 
   <h3>지도</h3>
-  <div class="maps">
-    <div class="card" style="padding:10px"><svg class="map" viewBox="0 0 640 460" role="img" aria-label="오키나와 숙소와 주요 장소 약도" xmlns="http://www.w3.org/2000/svg">
-<rect x="1" y="1" width="638" height="458" rx="14" class="mbg"/>
-<line x1="226.7" y1="410.0" x2="407.0" y2="172.2" class="mroute"/>
-<text x="316.8" y="285.1" class="mrt" text-anchor="middle">차로 약 1시간~1시간 15분</text>
-<line x1="407.0" y1="172.2" x2="377.6" y2="50.0" class="mroute"/>
-<text x="392.3" y="105.1" class="mrt" text-anchor="middle">차로 30~40분</text>
-<circle cx="226.7" cy="410.0" r="13" class="pin-air"/><text x="226.7" y="415.0" class="pnum" text-anchor="middle">✈</text>
-<text x="209.7" y="415.0" class="mlbl" text-anchor="end">나하 공항</text>
-<circle cx="251.5" cy="399.1" r="7" class="pin-sight"/>
-<text x="262.5" y="404.1" class="mlbl" text-anchor="start">국제거리</text>
-<circle cx="359.6" cy="187.7" r="7" class="pin-sight"/>
-<text x="348.6" y="192.7" class="mlbl" text-anchor="end">만좌모</text>
-<circle cx="413.3" cy="168.5" r="13" class="pin-stay"/><text x="413.3" y="173.5" class="pnum" text-anchor="middle">H</text>
-<text x="430.3" y="173.5" class="mlbl" text-anchor="start">리조트 1·2·3 (아래 확대)</text>
-<circle cx="377.6" cy="50.0" r="7" class="pin-sight"/>
-<text x="366.6" y="55.0" class="mlbl" text-anchor="end">츄라우미 수족관</text>
-<g class="mscale"><line x1="20" y1="438" x2="85.4" y2="438"/><line x1="20" y1="433" x2="20" y2="443"/><line x1="85.4" y1="433" x2="85.4" y2="443"/><text x="93.4" y="443">10 km</text></g>
-<text x="622" y="443" class="mnorth" text-anchor="end">↑ 북쪽</text>
-</svg></div>
-    <div class="card" style="padding:10px"><svg class="map" viewBox="0 0 640 300" role="img" aria-label="오키나와 북부 리조트 3곳 위치" xmlns="http://www.w3.org/2000/svg">
-<rect x="1" y="1" width="638" height="298" rx="14" class="mbg"/>
-<circle cx="448.1" cy="130.7" r="13" class="pin-stay"/><text x="448.1" y="135.7" class="pnum" text-anchor="middle">1</text>
-<text x="448.1" y="161.7" class="mlbl" text-anchor="middle">할레쿨라니 오키나와</text>
-<circle cx="505.9" cy="60.0" r="13" class="pin-stay"/><text x="505.9" y="65.0" class="pnum" text-anchor="middle">2</text>
-<text x="505.9" y="39.0" class="mlbl" text-anchor="middle">부세나 테라스</text>
-<circle cx="524.5" cy="123.1" r="13" class="pin-stay"/><text x="524.5" y="128.1" class="pnum" text-anchor="middle">3</text>
-<text x="524.5" y="154.1" class="mlbl" text-anchor="middle">리츠칼튼 오키나와</text>
-<circle cx="115.5" cy="240.0" r="7" class="pin-sight"/>
-<text x="115.5" y="225.0" class="mlbl" text-anchor="middle">만좌모</text>
-<g class="mscale"><line x1="20" y1="278" x2="111.9" y2="278"/><line x1="20" y1="273" x2="20" y2="283"/><line x1="111.9" y1="273" x2="111.9" y2="283"/><text x="119.9" y="283">2 km</text></g>
-<text x="622" y="283" class="mnorth" text-anchor="end">↑ 북쪽</text>
-</svg></div>
-  </div>
-  <div class="legend"><span><i style="background:var(--coral)"></i>숙소</span><span><i style="background:var(--sea)"></i>공항</span><span><i style="background:var(--good)"></i>명소</span><span>약도라 거리와 방향은 대략이에요.</span></div>
+  <div class="maps"><h4 style="margin:4px 0">오키나와 본섬</h4><figure class="mapfig"><img src="img/map-okinawa.jpg" alt="오키나와 지도: 나하 공항과 북부 리조트 지역" loading="lazy"><figcaption>지도: © OpenStreetMap contributors</figcaption></figure><div class="pinkey"><span><b class="pk-a">✈</b>나하 공항</span><span><b class="pk-h">H</b>리조트 3곳 (나고 남쪽 해안)</span><span><b class="pk-s">★</b>츄라우미 수족관</span></div><h4 style="margin:14px 0 4px">리조트 지역 확대</h4><figure class="mapfig"><img src="img/map-okinawa-north.jpg" alt="오키나와 북부 지도: 리조트 3곳 위치" loading="lazy"><figcaption>지도: © OpenStreetMap contributors</figcaption></figure><div class="pinkey"><span><b class="pk-h">1</b>할레쿨라니 오키나와</span><span><b class="pk-h">2</b>부세나 테라스</span><span><b class="pk-h">3</b>리츠칼튼 오키나와</span></div></div>
+  <p class="src">나하 공항에서 리조트까지 차로 1시간~1시간 15분이에요.</p>
 
   <div class="grid2" style="margin-top:16px">
     <div class="card"><h4>2월 날씨</h4><p>낮 약 21°C, 밤 약 16°C, 바닷물 약 22°C. 바람이 불고 가랑비가 잦아요. 어르신이 바다 수영하기엔 추워서 산책과 구경 위주예요. 북부 벚꽃은 끝물일 수 있어요.</p></div>
@@ -550,7 +499,7 @@ footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line);paddin
 </section>
 
 <footer>
-  항공 가격은 2026년 12월 16일 오후(한국 시간) Google 항공권 검색 결과로 1인, 세금 포함이에요. 숙소는 같은 날 17시경 각 호텔 공식 사이트, Booking.com, Airbnb에서 2인 기준으로 확인한 전체 숙박 총액이고, 예약 시점에 달라질 수 있어요. 숙소 사진은 각 확인 페이지의 사진이에요. 지도는 좌표로 그린 약도예요. 날씨는 2월 평균값(timeanddate.com, extremeweatherwatch.com, weather-and-climate.com)이에요.
+  항공 가격은 2026년 12월 16일 오후(한국 시간) Google 항공권 검색 결과로 1인, 세금 포함이에요. 숙소는 같은 날 17시경 각 호텔 공식 사이트, Booking.com, Airbnb에서 2인 기준으로 확인한 전체 숙박 총액이고, 예약 시점에 달라질 수 있어요. 숙소 사진은 각 확인 페이지의 사진이에요. 지도는 OpenStreetMap 화면에 숙소 위치를 번호로 찍은 것이에요(© OpenStreetMap contributors). 원화는 $1 = ₩1,350(하나은행 매매기준율, 12/16 15:30)으로 환산했어요. 날씨는 2월 평균값(timeanddate.com, extremeweatherwatch.com, weather-and-climate.com)이에요.
 </footer>
 
 </div>
