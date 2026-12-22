@@ -130,6 +130,12 @@
 const DAY_COLORS = ["#d97706","#9d174d","#c2410c","#6d28d9","#a21caf","#78350f","#ea580c","#0f766e","#1d4ed8"];
 
 const DAYS = [
+ {d:0, label:"1/29", dow:"금", name:"출발 ✈️", stops:[
+   {t:"6:00 PM", n:"인천공항 제2여객터미널 도착", m:"대한항공은 2터미널! 출발 약 3시간 전 도착 권장. 여권 2개·ESTA 승인 확인. 비즈니스(프레스티지) 전용 체크인 카운터에서 수하물 부치기 — 우선 수하물 태그 확인. 어머니가 만 70세 이상이면 교통약자 우대출구(동반 1인 포함)로 출국 심사 줄을 줄일 수 있음", dest:"인천국제공항 제2여객터미널", lat:37.4692, lng:126.4505},
+   {t:"7:00 PM", n:"대한항공 프레스티지 라운지", m:"출국 심사 뒤 라운지에서 가벼운 저녁·화장실·휴식. 기내에서 바로 주무실 수 있게 여기서 식사를 해 두면 좋음. 탑승구 번호는 탑승권·전광판으로 확인", dest:"인천국제공항 제2여객터미널 대한항공 라운지", lat:37.4677, lng:126.4517},
+   {t:"8:15 PM", n:"탑승 (KE053)", m:"보통 출발 30~40분 전 탑승 시작 — 비즈니스는 먼저 탑승. 787-10 문 달린 1인 스위트(기종은 당일 바뀔 수 있음). 좌석 번호는 예약 화면에서 확인", dest:"인천국제공항 제2여객터미널", lat:37.4700, lng:126.4480},
+   {t:"8:50 PM", n:"KE053 출발 → 호놀룰루 9:40 AM", m:"비행 7시간 50분. 하와이는 한국보다 19시간 늦어서 같은 날 1/29 아침에 도착. 기내에서 최대한 주무시면 첫날이 편함. 도착 후 코스는 1/29 도착 탭", dest:"인천국제공항 제2여객터미널", lat:37.4706, lng:126.4460},
+ ]},
  {d:1, label:"1/29", dow:"금", name:"도착 · 서쪽 해안 🌊", stops:[
    {t:"9:40 AM", n:"호놀룰루 공항 도착 (KE053)", m:"비즈니스라 먼저 내리고 짐도 우선. 입국 심사 줄은 같아서 30분~1시간 예상. 화장실 들르고 천천히", dest:"Daniel K. Inouye International Airport Terminal 2, Honolulu, HI", lat:21.3245, lng:-157.9251},
    {t:"10:30 AM", n:"허츠에서 차 받기", m:"공항 렌터카 센터. 소형 SUV(트랙스급) · 보험 3종 포함. 짐은 전부 트렁크에 — 밖에서 안 보이게(서쪽은 차량털이 주의). 한국 면허+국제면허+여권+본인 카드", dest:"Hertz, Honolulu International Airport, Honolulu, HI", lat:21.3297, lng:-157.9205},
@@ -230,7 +236,7 @@ function defaultDay(){
   const today = new Date();
   const trip = new Date(2027,0,29); // Jan 29 2027
   const diff = Math.floor((today - trip)/86400000);
-  return Math.min(Math.max(diff,0),DAYS.length-1);
+  return diff<=0 ? 0 : Math.min(diff+1, DAYS.length-1);  // 0=출발 탭, 1/29 도착은 1번
 }
 
 function pinIcon(color,num){
@@ -331,7 +337,7 @@ function render(i,keepView){
   const bounds = [];
   const home = HOME;
   // 매일 0번 = 숙소(출발). 도착일(1/29)은 공항에서 오므로 0번 없음
-  const hasHome = i!==0 && day.depart;
+  const hasHome = i>1 && day.depart;
   const list = hasHome
     ? [{t:day.depart, n:"숙소 (출발)", m:day.prep, lat:home.lat, lng:home.lng, dest:home.dest, isHome:true}].concat(day.stops)
     : day.stops.slice();
