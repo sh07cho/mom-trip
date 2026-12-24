@@ -30,6 +30,9 @@
         width:32px;height:32px;font-size:15px;line-height:1;cursor:pointer;font-family:inherit}
   .hbtn:active{background:rgba(255,255,255,.28)}
   #theme{margin-left:auto}
+  .back-btn{align-self:center;color:#fff;text-decoration:none;background:rgba(255,255,255,.14);border-radius:16px;padding:6px 11px;font-size:13px;font-weight:700;white-space:nowrap}
+  .back-btn:active{background:rgba(255,255,255,.28)}
+  .row-link{display:inline-block;margin-top:4px;font-size:13px;font-weight:700;color:var(--sunset);text-decoration:none}
   #refresh{margin-left:8px}
 
   nav{display:flex;gap:6px;overflow-x:auto;padding:0 12px 10px;background:var(--lava);scrollbar-width:none}
@@ -113,12 +116,13 @@
   [data-theme="dark"] .popup-name{color:#f2ece0}
   [data-theme="dark"] .popup-note{color:#b8b2a8}
   [data-theme="dark"] .leaflet-container a.popup-info{background:#332d26;color:#f2ece0}
+  .leaflet-container a.popup-link{background:var(--sunset);color:#fff;margin-right:0}
 </style>
 </head>
 <body>
 <div id="app">
   <header>
-    <div class="title-row"><h1>🌺 오아후</h1><span class="sub">1/29 – 2/1 · 엄마랑</span><button id="theme" class="hbtn" aria-label="다크모드 전환">🌙</button><button id="refresh" class="hbtn" aria-label="새로고침" onclick="location.reload()">↻</button></div>
+    <div class="title-row"><a href="./" class="back-btn" aria-label="여행 정보 페이지로 돌아가기">‹ 정보</a><h1>🌺 오아후</h1><span class="sub">1/29 – 2/1 · 엄마랑</span><button id="theme" class="hbtn" aria-label="다크모드 전환">🌙</button><button id="refresh" class="hbtn" aria-label="새로고침" onclick="location.reload()">↻</button></div>
     <nav id="tabs"></nav>
   </header>
   <div id="map"></div>
@@ -145,9 +149,11 @@ const DAYS = [
    {t:"3:15 PM", n:"Foodland Farms 알라모아나 (장보기 🛒)", m:"마카하서 약 1시간(금요일 오후 정체 감안). 알라모아나 센터 안 대형 마트, 센터 주차장 이용. 물·과일·간식·아침거리, 저녁에 드실 맥주도 여기서. 포케(무게로 판매)·무스비·도시락 같은 먹을거리도 같이 사서 저녁에 타코와 나눠 먹기. 맥주 계산 때 여권(신분증) 필요. 25분 정도", dest:"Foodland Farms Ala Moana, 1450 Ala Moana Blvd, Honolulu, HI 96814", lat:21.2906, lng:-157.8445},
    {t:"3:45 PM", n:"숙소 도착 · 4시 체크인", m:"알라모아나서 약 10분. 발레 주차 맡기고 짐·장본 것 내리기(맥주는 냉장고로). 4:00 체크인 후 낮잠은 1~2시간만(시차 적응)", dest:"2470 Kalakaua Ave, Honolulu, HI 96815", lat:21.2745, lng:-157.8238},
    {t:"5:45 PM", n:"쿠히오 비치 산책 · 해넘이", m:"숙소 바로 앞 바닷가. 해 지는 시각 약 6:20. 산책 마치고 저녁 포장하러", dest:"Kuhio Beach, Honolulu, HI 96815", lat:21.2752, lng:-157.8253},
-   {t:"6:30 PM", n:"Thai Tacos @Waikiki (저녁 포장 🌮)", m:"숙소 바로 뒤 쿠히오 거리 쪽 야외 푸드코트, 걸어서 약 5분. 태국식 타코·라이스 플레이트 포장해서 방에서 맥주와 편하게. 온라인(Toast)으로 미리 주문하고 찾으러 가면 기다림 없음. 영업시간은 출처가 엇갈려 출발 전 확인", dest:"Thai Tacos Waikiki, 208 A Kapuni St, Honolulu, HI 96815", lat:21.2763, lng:-157.8231},
+   {t:"6:30 PM", n:"Thai Tacos @Waikiki (저녁 포장 🌮)", m:"숙소 바로 뒤 쿠히오 거리 쪽 야외 푸드코트, 걸어서 약 5분. 태국식 타코·라이스 플레이트 포장해서 방에서 맥주와 편하게. 온라인(Toast)으로 미리 주문하고 찾으러 가면 기다림 없음. 영업시간은 출처가 엇갈려 출발 전 확인", dest:"Thai Tacos Waikiki, 208 A Kapuni St, Honolulu, HI 96815", link:"https://toast.app/r/thai-tacos-waikiki-208a-kapuni-street/order", linkLabel:"🧾 미리 주문(포장)", lat:21.2763, lng:-157.8231},
  ]},
- {d:2, label:"1/30", dow:"토", name:"동쪽·북쪽 해안 🦐", depart:"9:00 AM", prep:"🌬️ 팔리 전망대는 바람이 세서 얇은 겉옷 필수. 수영복·비치타월·선크림·모자, 물, 새우 트럭용 물티슈. 운전 하루 약 3시간. 짐은 트렁크에 안 보이게", stops:[
+ {d:2, label:"1/30", dow:"토", name:"동쪽·북쪽 해안 🦐", depart:"7:20 AM", prep:"🍳 아침은 걸어서 루루스로(약 5분) — 차는 숙소 발레에 그대로. 🌬️ 팔리 전망대는 바람이 세서 얇은 겉옷 필수. 수영복·비치타월·선크림·모자, 물, 새우 트럭용 물티슈. 운전 하루 약 3시간. 짐은 트렁크에 안 보이게", stops:[
+   {t:"7:30 AM", n:"Lulu's Waikiki (아침 🍳)", m:"숙소서 걸어서 약 5분, 쿠히오 비치 맞은편 2층 — 바다·다이아몬드 헤드 전망. 로코모코·바나나 모찌 팬케이크 후기 좋음. 아침 메뉴 약 $22~30. 7AM 오픈(출발 전 재확인)", dest:"Lulu's Waikiki, 2586 Kalakaua Ave, Honolulu, HI 96815", lat:21.2722, lng:-157.8215},
+   {t:"8:45 AM", n:"숙소 · 차 받아 출발", m:"식당에서 나오며 숙소 발레에 전화해 차를 미리 요청(빼는 데 10~15분). 9:00 출발", dest:"2470 Kalakaua Ave, Honolulu, HI 96815", lat:21.2745, lng:-157.8238},
    {t:"9:20 AM", n:"누우아누 팔리 전망대", m:"절벽 위에서 동쪽 해안이 한눈에. 주차장에서 전망대까지 짧고 평평. 바람 매우 셈 — 겉옷. 비거주자 주차 요금 있음(현장 결제). 20~30분", dest:"Nuuanu Pali Lookout, Honolulu, HI", lat:21.3667, lng:-157.7933},
    {t:"10:00 AM", n:"카일루아 비치 🏖️", m:"고운 모래·옥빛 바다. 산책하고 앉아 쉬기 1시간 15분. 비치 파크 주차장·화장실·샤워 있음. 토요일은 주차장이 일찍 차서 10시 도착 권장", dest:"Kailua Beach Park, Kailua, HI 96734", lat:21.3975, lng:-157.7277},
    {t:"11:45 AM", n:"쿠알로아 공원 (모자섬 전망)", m:"바다 위 모자 모양 섬(모콜리이)이 보이는 해변 공원. 차에서 가까워 15분만", dest:"Kualoa Regional Park, Kaneohe, HI 96744", lat:21.5148, lng:-157.8370},
@@ -358,13 +364,13 @@ function render(i,keepView){
     const mk = L.marker([s.lat,s.lng],{icon:pinIcon(color,label), zIndexOffset:s.isHome?800:0}).addTo(map);
     mk.bindPopup(`<div class="popup-time">${s.t}</div><div class="popup-name">${s.n}</div>
       <div class="popup-note">${s.m}</div>
-      <a class="popup-go" href="${gmaps(s)}" target="_blank">🚗 길찾기</a><a class="popup-go popup-info" href="${ginfo(s)}" target="_blank">ℹ️ 구글 정보보기</a>`);
+      <a class="popup-go" href="${gmaps(s)}" target="_blank">🚗 길찾기</a><a class="popup-go popup-info" href="${ginfo(s)}" target="_blank">ℹ️ 구글 정보보기</a>${s.link?`<a class="popup-go popup-link" href="${s.link}" target="_blank">${s.linkLabel||'🔗 링크'}</a>`:''}`);
     markers.push(mk); bounds.push([s.lat,s.lng]);
     const row = document.createElement('div');
     row.className = 'stop' + (s.isHome?' home-row':'');
     row.innerHTML = `<div class="stop-num" style="background:${color}">${label}</div>
       <div class="stop-body"><div class="stop-time">${s.t}</div>
-      <div class="stop-name">${s.n}</div><div class="stop-note">${s.m}</div></div>`;
+      <div class="stop-name">${s.n}</div><div class="stop-note">${s.m}</div>${s.link?`<a class="row-link" href="${s.link}" target="_blank" onclick="event.stopPropagation()">${s.linkLabel||'🔗 링크'} ›</a>`:''}</div>`;
     row.onclick = ()=>{ map.setView([s.lat,s.lng],13,{animate:true}); mk.openPopup(); };
     sheet.appendChild(row);
     const timeEl = row.querySelector('.stop-time');
