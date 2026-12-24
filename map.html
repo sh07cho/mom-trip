@@ -329,7 +329,7 @@ function clearMap(){ markers.forEach(m=>map.removeLayer(m)); markers=[]; routeLa
 function homeMarker(){
   const mk=L.marker([HOME.lat,HOME.lng],{zIndexOffset:900,
     icon:L.divIcon({className:'',iconSize:[0,0],html:'<div class="home-pin">🏠 숙소</div>'})}).addTo(map);
-  mk.bindPopup(`<div class="p-name">${HOME.n}</div><div class="p-note">2470 Kalakaua Ave · 체크인 16:00</div><div class="acts">${acts(HOME)}</div>`);
+  mk.bindPopup(`<div class="p-name">${HOME.n}</div><div class="p-note">2470 Kalakaua Ave · 체크인 16:00</div><div class="acts">${acts(HOME)}</div>`,POP);
   markers.push(mk); return mk;
 }
 function setTabs(i){
@@ -363,7 +363,7 @@ function render(i,keepView){
       ${s.m&&s.m.length>60?'<div class="more">더 보기</div>':''}
       ${s.link?`<a class="c-link" href="${s.link}" target="_blank" onclick="event.stopPropagation()">${s.linkLabel||'🔗 링크'} ›</a>`:''}
       <div class="c-acts">${acts(s)}</div></div>`;
-    card.onclick=()=>{ const o=card.classList.toggle('open'); if(o){ focus(s.lat,s.lng,Math.max(map.getZoom(),14)); setTimeout(()=>mk.openPopup(),300); } };
+    card.onclick=()=>{ const o=card.classList.toggle('open'); if(o){ focus(s.lat,s.lng,Math.max(map.getZoom(),14),mk); } };
     sheet.appendChild(card);
     return card;
   };
@@ -395,12 +395,39 @@ function render(i,keepView){
   });
   if(!keepView && bounds.length) fitTo(bounds, 13);
 }
-function focus(lat,lng,z){
-  const sh=document.getElementById('sheet').offsetHeight, top=document.querySelector('.topbar').offsetHeight;
-  const p=map.project([lat,lng],z).add([0,(sh-top)/2]);
-  map.setView(map.unproject(p,z),z,{animate:true});
+// 지도에서 실제로 보이는 범위 = 위 탭 줄 아래 ~ 아래 목록 위, 오른쪽 버튼 왼쪽
+function visibleBox(){
+  const W=map.getSize().x;
+  return {top:document.querySelector('.topbar').getBoundingClientRect().bottom+8,
+          bot:document.getElementById('sheet').getBoundingClientRect().top-10,
+          left:8, right:W-64};
 }
-const POP={maxWidth:290,autoPanPaddingTopLeft:L.point(16,190),autoPanPaddingBottomRight:L.point(64,24)};
+// 목록에서 고른 지점: 보이는 범위 아래쪽에 지점을 두고(팝업이 위로 열릴 자리 확보) 팝업을 연다
+function focus(lat,lng,z,mk){
+  const go=()=>{
+    const v=visibleBox();
+    const tx=(v.left+v.right)/2, ty=Math.max(v.top+40, v.bot-24);
+    const c=map.getSize().divideBy(2);
+    const p=map.project([lat,lng],z).add([c.x-tx, c.y-ty]);
+    map.setView(map.unproject(p,z),z,{animate:false});
+    if(mk) mk.openPopup();
+  };
+  if(window.sheetRoomForMap && window.sheetRoomForMap()) setTimeout(go,280); else go();
+}
+// 팝업이 열리면 팝업과 지점이 둘 다 보이는 범위 안에 들어오게 최소한만 옮긴다
+map.on('popupopen',e=>{
+  requestAnimationFrame(()=>{
+    const el=e.popup.getElement(); if(!el) return;
+    const r=el.getBoundingClientRect(), v=visibleBox();
+    const p=map.latLngToContainerPoint(e.popup.getLatLng());
+    let dx=0, dy=0;
+    if(r.top<v.top) dy=r.top-v.top;                     // 팝업 윗부분이 탭 줄에 가림 → 지도를 아래로
+    if(p.y-dy>v.bot) dy=p.y-v.bot;                       // 지점이 목록에 가림 → 지도를 위로 (지점 우선)
+    if(r.left<v.left) dx=r.left-v.left; else if(r.right>v.right) dx=r.right-v.right;
+    if(dx||dy) map.panBy([dx,dy],{animate:true});
+  });
+});
+const POP={maxWidth:290,autoPan:false};
 function fitTo(bounds,maxZoom){
   const sh=document.getElementById('sheet').offsetHeight, top=document.querySelector('.topbar').offsetHeight;
   map.fitBounds(bounds,{paddingTopLeft:[30,top+20],paddingBottomRight:[30,sh+20],maxZoom});
@@ -457,7 +484,7 @@ function selectFood(pid,fromList){
   const rows=window._foodRows||{};
   Object.values(rows).forEach(o=>o.row.classList.toggle('sel',o.f.pid===pid));
   const o=rows[pid]; if(!o) return;
-  if(fromList){ focus(o.f.lat,o.f.lng,Math.max(map.getZoom(),17)); setTimeout(()=>o.mk.openPopup(),300); }
+  if(fromList){ focus(o.f.lat,o.f.lng,Math.max(map.getZoom(),17),o.mk); }
   else o.row.scrollIntoView({block:'nearest',behavior:'smooth'});
 }
 
@@ -515,6 +542,8 @@ satBtn.onclick=()=>{ satOn=!satOn; satBtn.classList.toggle('on',satOn); satBtn.q
   function setH(px,anim){ sheet.style.transition=anim?'height .25s cubic-bezier(.4,0,.2,1)':'none'; sheet.style.height=px+'px'; place(); }
   function snapTo(k){ snapIdx=Math.max(0,Math.min(SNAPS.length-1,k)); setH(SNAPS[snapIdx]*H(),true); setTimeout(()=>{map.invalidateSize();place();},260); }
   snapTo(1);
+  // 목록이 거의 다 펼쳐져 지도가 좁으면 가운데 단계로 내린다(내렸으면 true)
+  window.sheetRoomForMap=()=>{ if(snapIdx===2){ snapTo(1); return true; } return false; };
   window.addEventListener('resize',()=>setH(SNAPS[snapIdx]*H(),false));
   let gY=null,gH=0,moved=0;
   const start=y=>{ gY=y; gH=sheet.offsetHeight; moved=0; sheet.style.transition='none'; };
