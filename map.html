@@ -2,141 +2,180 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#f6f7f9">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>엄마랑 오아후 여행 지도</title>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
   :root{
-    --lava:#000000;
-    --sand:#faf6ef;
-    --ocean:#0e7490;
-    --sunset:#ea580c;
-    --palm:#166534;
-    --ink:#292524;
+    --bg:#f6f7f9; --surface:#ffffff; --surface-2:#f2f4f6; --ink:#191f28; --ink-2:#4e5968; --ink-3:#8b95a1;
+    --line:#e5e8eb; --accent:#0e7490; --accent-soft:#e0f2f5; --orange:#f04452; --star:#ffb400;
+    --glass:rgba(255,255,255,.82); --shadow:0 8px 28px rgba(0,27,55,.12); --shadow-sm:0 2px 10px rgba(0,27,55,.10);
+    --day:#0e7490;
+  }
+  [data-theme="dark"]{
+    --bg:#101214; --surface:#1b1e22; --surface-2:#24282d; --ink:#f2f4f6; --ink-2:#b0b8c1; --ink-3:#7c8590;
+    --line:#2c3137; --accent:#4cc3d4; --accent-soft:#16343a; --glass:rgba(27,30,34,.82);
+    --shadow:0 8px 28px rgba(0,0,0,.45); --shadow-sm:0 2px 10px rgba(0,0,0,.4);
   }
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{height:100%;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:#000}
-  #app{display:flex;flex-direction:column;height:100%;height:100dvh}
+  html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--ink);
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+    -webkit-font-smoothing:antialiased;letter-spacing:-.01em}
+  button{font-family:inherit;color:inherit}
+  #app{position:relative;height:100%;height:100dvh}
+  #map{position:absolute;inset:0;z-index:0;background:var(--bg)}
+  .leaflet-container{font-family:inherit;background:var(--bg)}
+  [data-theme="dark"] .leaflet-control-attribution{background:rgba(0,0,0,.5);color:#aaa}
+  [data-theme="dark"] .leaflet-control-attribution a{color:#ccc}
 
-  header{background:var(--lava);color:var(--sand);padding:calc(env(safe-area-inset-top) + 10px) 16px 0}
-  .title-row{display:flex;align-items:baseline;gap:8px;padding-bottom:8px}
-  h1{font-size:17px;font-weight:700;letter-spacing:-.3px}
-  .sub{font-size:12px;opacity:.55}
-  .hbtn{align-self:center;background:rgba(255,255,255,.12);color:#fff;border:none;border-radius:50%;
-        width:32px;height:32px;font-size:15px;line-height:1;cursor:pointer;font-family:inherit}
-  .hbtn:active{background:rgba(255,255,255,.28)}
-  #theme{margin-left:auto}
-  .back-btn{align-self:center;color:#fff;text-decoration:none;background:rgba(255,255,255,.14);border-radius:16px;padding:6px 11px;font-size:13px;font-weight:700;white-space:nowrap}
-  .back-btn:active{background:rgba(255,255,255,.28)}
-  .row-link{display:inline-block;margin-top:4px;font-size:13px;font-weight:700;color:var(--sunset);text-decoration:none}
-  #refresh{margin-left:8px}
+  /* ── 상단 떠 있는 바 ── */
+  .topbar{position:absolute;z-index:1000;top:0;left:0;right:0;padding:calc(env(safe-area-inset-top) + 10px) 12px 0;pointer-events:none}
+  .bar{pointer-events:auto;display:flex;align-items:center;gap:10px;background:var(--glass);
+    -webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px);
+    border-radius:18px;padding:8px 8px 8px 8px;box-shadow:var(--shadow-sm)}
+  .icon-btn{flex:0 0 auto;width:40px;height:40px;border-radius:12px;border:none;background:transparent;
+    display:flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer;text-decoration:none;color:var(--ink)}
+  .icon-btn:active{background:var(--surface-2)}
+  .back{font-size:22px;font-weight:600}
+  .ttl{flex:1;min-width:0}
+  .ttl h1{font-size:17px;font-weight:700;line-height:1.25}
+  .ttl p{font-size:12.5px;color:var(--ink-2);margin-top:1px}
+  .tabs{pointer-events:auto;display:flex;gap:8px;overflow-x:auto;padding:10px 2px 6px;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{flex:0 0 auto;border:none;border-radius:14px;padding:8px 14px;cursor:pointer;text-align:left;line-height:1.2;
+    background:var(--glass);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:var(--shadow-sm);color:var(--ink)}
+  .tab b{display:block;font-size:14px;font-weight:700}
+  .tab small{display:block;font-size:11.5px;color:var(--ink-2);font-weight:500;margin-top:2px}
+  .tab.on{background:var(--day);color:#fff}
+  .tab.on small{color:rgba(255,255,255,.85)}
+  .tab.food{border:1.5px solid var(--orange)}
+  .tab.food.on{background:var(--orange);border-color:var(--orange)}
 
-  nav{display:flex;gap:6px;overflow-x:auto;padding:0 12px 10px;background:var(--lava);scrollbar-width:none}
-  nav::-webkit-scrollbar{display:none}
-  .tab{flex:0 0 auto;border:none;border-radius:999px;padding:7px 13px;font-size:13px;font-weight:600;
-       background:rgba(255,255,255,.09);color:rgba(255,255,255,.75);cursor:pointer;line-height:1.2;font-family:inherit}
-  .tab small{display:block;font-size:10px;font-weight:400;opacity:.7}
-  .tab.on{background:var(--day,var(--sand));color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+  /* ── 오른쪽 지도 버튼 ── */
+  .fabs{position:absolute;z-index:900;right:12px;display:flex;flex-direction:column;gap:8px;transition:bottom .25s cubic-bezier(.4,0,.2,1)}
+  .fab{width:44px;height:44px;border-radius:14px;border:none;background:var(--surface);box-shadow:var(--shadow-sm);
+    display:flex;align-items:center;justify-content:center;font-size:19px;cursor:pointer;position:relative}
+  .fab.on{background:var(--accent);color:#fff}
+  .fab.busy{opacity:.5}
+  .fab .lbl{position:absolute;right:52px;white-space:nowrap;background:var(--surface);color:var(--ink);font-size:12px;font-weight:600;
+    padding:4px 8px;border-radius:8px;box-shadow:var(--shadow-sm);opacity:0;pointer-events:none;transition:opacity .2s}
+  .fab.flash .lbl{opacity:1}
 
-  #map{flex:1;min-height:0;z-index:0}
-  .leaflet-container{font-family:inherit}
-
-  /* numbered pin */
-  .pin{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50% 50% 50% 4px;
-       transform:rotate(-45deg);border:2.5px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+  /* ── 핀 ── */
+  .pin{width:32px;height:32px;border-radius:50% 50% 50% 6px;transform:rotate(-45deg);border:3px solid #fff;
+    box-shadow:0 3px 10px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center}
   .pin span{transform:rotate(45deg);color:#fff;font-size:13px;font-weight:800}
+  .fpin{display:flex;align-items:center;gap:3px;background:var(--surface);color:var(--ink);border-radius:999px;padding:3px 8px 3px 4px;
+    font-size:12px;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.25);white-space:nowrap;width:max-content;transform:translate(-50%,-50%);border:2px solid var(--fc)}
+  .fpin i{font-style:normal;width:18px;height:18px;border-radius:50%;background:var(--fc);display:flex;align-items:center;justify-content:center;font-size:11px}
+  .fpin.sel{transform:translate(-50%,-50%) scale(1.15);z-index:9999}
+  #map:not(.near) .fpin{padding:2px;gap:0;border-width:2px}
+  #map:not(.near) .fpin b{display:none}
+  .home-pin{background:var(--ink);color:var(--surface);padding:6px 11px;border-radius:999px;font-size:13px;font-weight:800;border:2.5px solid #fff;
+    box-shadow:0 3px 10px rgba(0,0,0,.35);white-space:nowrap;width:max-content;transform:translate(-50%,-50%)}
+  .me-dot{width:18px;height:18px;border-radius:50%;background:#3182f6;border:3px solid #fff;animation:mepulse 2s infinite}
+  @keyframes mepulse{0%{box-shadow:0 0 0 0 rgba(49,130,246,.5)}70%{box-shadow:0 0 0 14px rgba(49,130,246,0)}100%{box-shadow:0 0 0 0 rgba(49,130,246,0)}}
+  .leg-badge{background:var(--surface);color:var(--ink);border-radius:999px;padding:2px 8px;font-size:11.5px;font-weight:700;white-space:nowrap;
+    width:max-content;transform:translate(-50%,-50%);box-shadow:0 1px 6px rgba(0,0,0,.25)}
 
-  /* always-visible base pins (숙소/코스트코) */
-  .base-pin{background:#111;color:#fff;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:800;
-            border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.5);white-space:nowrap;width:max-content;
-            transform:translate(-50%,-50%);line-height:1.3}
+  /* ── 팝업 ── */
+  .leaflet-popup-content-wrapper{border-radius:16px;box-shadow:var(--shadow);background:var(--surface);color:var(--ink)}
+  .leaflet-popup-tip{background:var(--surface)}
+  .leaflet-popup-content{margin:14px 16px;font-size:14px;line-height:1.5;min-width:220px}
+  .p-time{font-size:12px;font-weight:700;color:var(--day)}
+  .p-name{font-size:16px;font-weight:700;margin:2px 0 4px}
+  .p-note{font-size:13px;color:var(--ink-2)}
+  .p-meta{font-size:13px;color:var(--ink-2);margin:2px 0}
+  .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .act,.leaflet-container a.act{display:inline-flex;align-items:center;gap:4px;padding:8px 12px;border-radius:10px;font-size:13px;font-weight:700;
+    text-decoration:none;background:var(--surface-2);color:var(--ink)}
+  .act.pri,.leaflet-container a.act.pri{background:var(--accent);color:#fff}
+  .act.hot,.leaflet-container a.act.hot{background:var(--orange);color:#fff}
 
-  .popup-time{font-size:11px;font-weight:700;color:var(--sunset);letter-spacing:.5px}
-  .popup-name{font-size:14px;font-weight:700;margin:2px 0 4px;color:var(--ink)}
-  .popup-note{font-size:12px;color:#57534e;line-height:1.45}
-  .popup-go, .leaflet-container a.popup-go{display:inline-block;margin-top:8px;margin-right:6px;padding:7px 12px;
-            border-radius:8px;background:var(--ocean);color:#fff;font-size:12.5px;font-weight:700;text-decoration:none}
-  .leaflet-container a.popup-info{background:#efe9dd;color:var(--ink);margin-right:0}
+  /* ── 하단 시트 ── */
+  #sheet{position:absolute;z-index:950;left:0;right:0;bottom:0;background:var(--surface);border-radius:24px 24px 0 0;
+    box-shadow:0 -8px 30px rgba(0,27,55,.14);display:flex;flex-direction:column;height:48dvh;max-width:720px;margin:0 auto}
+  #grab{flex:0 0 auto;height:26px;display:flex;align-items:center;justify-content:center;touch-action:none;cursor:grab}
+  #grab::before{content:'';width:40px;height:5px;border-radius:999px;background:var(--line)}
+  #scroll{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+  #sheetbody{padding:0 16px calc(env(safe-area-inset-bottom) + 20px)}
+  .sh-head{padding:2px 4px 12px}
+  .sh-head .k{font-size:13px;font-weight:700;color:var(--day)}
+  .sh-head h2{font-size:21px;font-weight:800;margin-top:2px;line-height:1.3}
+  .sh-head .sub{font-size:14px;color:var(--ink-2);margin-top:4px}
+  .callout{background:var(--surface-2);border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.55;color:var(--ink-2);margin:0 0 12px}
 
-  /* bottom stop list */
-  #sheet{position:relative;z-index:2;background:var(--sand);margin-top:-14px;border-radius:16px 16px 0 0;
-         box-shadow:0 -6px 24px rgba(0,0,0,.18);display:flex;flex-direction:column;overflow:hidden;height:46dvh}
-  #grab{flex:0 0 auto;height:22px;display:flex;align-items:center;justify-content:center;touch-action:none;cursor:grab}
-  #grab::before{content:'';width:38px;height:5px;border-radius:999px;background:#d6cdb8}
-  #scroll{flex:1;min-height:0;position:relative;overflow-y:auto;-webkit-overflow-scrolling:touch}
-  #sheetbody{position:relative;background:var(--sand);min-height:100%;
-             padding:6px 0 calc(env(safe-area-inset-bottom) + 6px)}
-  .stop{display:flex;gap:12px;align-items:flex-start;padding:10px 16px;cursor:pointer;position:relative}
-  .stop:active{background:#f1ebdf}
-  .stop.home-row{background:#f4efe4}
-  .stop::before,.leg::before{content:'';position:absolute;left:27px;top:0;bottom:0;width:2px;background:#e6ded0;z-index:0}
-  .stop:first-child::before{top:23px}
-  .stop:last-child::before{height:23px;bottom:auto}
-  .stop-num{flex:0 0 24px;height:24px;border-radius:50%;color:#fff;font-size:12px;font-weight:800;
-            display:flex;align-items:center;justify-content:center;margin-top:1px;position:relative;z-index:1;box-shadow:0 0 0 3px var(--sand)}
-  .stop-body{min-width:0}
-  .stop-time{font-size:11px;font-weight:700;color:var(--sunset)}
-  .stay{color:#a8a29e;font-weight:600;font-size:.92em}
-  .stop-name{font-size:14px;font-weight:600;color:var(--ink);margin:1px 0}
-  .stop-note{font-size:11.5px;color:#78716c;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-  .leg{position:relative;padding:4px 0 4px 52px;font-size:11px;font-weight:700;color:#a8a29e}
-  .leg.home-leg{color:var(--ink);font-weight:800}
+  .card{display:flex;gap:12px;padding:14px;border-radius:16px;background:var(--surface);border:1px solid var(--line);cursor:pointer;position:relative}
+  .card:active{background:var(--surface-2)}
+  .card.home{background:var(--surface-2);border-color:transparent}
+  .card.alt{margin-top:8px;border-style:dashed}
+  .num{flex:0 0 30px;height:30px;border-radius:50%;color:#fff;font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:center;background:var(--day)}
+  .c-body{flex:1;min-width:0}
+  .c-time{font-size:13px;font-weight:700;color:var(--day)}
+  .c-time .stay{color:var(--ink-3);font-weight:600}
+  .c-time .or{display:inline-block;background:var(--surface-2);color:var(--ink-2);border-radius:6px;padding:0 6px;margin-left:4px;font-size:12px}
+  .c-name{font-size:16.5px;font-weight:700;margin:3px 0 4px;line-height:1.35}
+  .c-note{font-size:14px;color:var(--ink-2);line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .card.open .c-note{-webkit-line-clamp:unset;display:block}
+  .more{font-size:12.5px;color:var(--ink-3);font-weight:600;margin-top:4px}
+  .card.open .more{display:none}
+  .c-acts{display:none;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .card.open .c-acts{display:flex}
+  .c-link{display:inline-flex;margin-top:8px;font-size:13.5px;font-weight:700;color:var(--orange);text-decoration:none}
+  .card.open .c-link{display:none}
+  .leg{display:flex;align-items:center;gap:8px;padding:6px 0 6px 28px;font-size:13px;font-weight:600;color:var(--ink-3)}
+  .leg::before{content:'';width:2px;height:18px;background:var(--line);border-radius:2px;margin-right:6px}
+  .empty{text-align:center;color:var(--ink-3);padding:24px 0;font-size:14px}
 
-  /* map controls & route */
-  .route-btn{background:var(--sand);color:var(--ink);border:none;border-radius:10px;padding:8px 12px;
-             font-size:12.5px;font-weight:700;font-family:inherit;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.35)}
-  .route-btn.off{background:rgba(28,25,23,.82);color:rgba(255,255,255,.85)}
-  .loc-btn{background:var(--sand);color:var(--ink);border:none;border-radius:10px;width:38px;height:38px;
-           font-size:17px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center}
-  .loc-btn.busy{opacity:.55}
-  .me-dot{width:16px;height:16px;border-radius:50%;background:#3b82f6;border:2.5px solid #fff;
-          box-shadow:0 0 0 rgba(59,130,246,.5);animation:mepulse 2s infinite}
-  @keyframes mepulse{0%{box-shadow:0 0 0 0 rgba(59,130,246,.5)}70%{box-shadow:0 0 0 13px rgba(59,130,246,0)}100%{box-shadow:0 0 0 0 rgba(59,130,246,0)}}
-  .leg-badge{background:#fff;border:1.5px solid rgba(0,0,0,.15);border-radius:999px;padding:1px 7px;font-size:11px;
-             font-weight:800;color:var(--ink);white-space:nowrap;width:max-content;transform:translate(-50%,-50%);
-             box-shadow:0 1px 4px rgba(0,0,0,.3)}
-
-  /* 다크모드 — 우상단 토글(초기값: 저장값 or 기기설정) */
-  [data-theme="dark"] #sheet, [data-theme="dark"] #sheetbody{background:#1b1714}
-  [data-theme="dark"] #grab::before{background:#3a352d}
-  [data-theme="dark"] .stop.home-row{background:#241f19}
-  [data-theme="dark"] .stop:active{background:#26221c}
-  [data-theme="dark"] .stop::before,[data-theme="dark"] .leg::before{background:#37322a}
-  [data-theme="dark"] .stop-num{box-shadow:0 0 0 3px #1b1714}
-  [data-theme="dark"] .stop-name{color:#f2ece0}
-  [data-theme="dark"] .stop-note{color:#a8a29e}
-  [data-theme="dark"] .leg{color:#8a847a}
-  [data-theme="dark"] .route-btn{background:#2a2520;color:#f2ece0}
-  [data-theme="dark"] .loc-btn{background:#2a2520;color:#f2ece0}
-  [data-theme="dark"] .leaflet-popup-content-wrapper,[data-theme="dark"] .leaflet-popup-tip{background:#221e19;color:#f2ece0}
-  [data-theme="dark"] .popup-name{color:#f2ece0}
-  [data-theme="dark"] .popup-note{color:#b8b2a8}
-  [data-theme="dark"] .leaflet-container a.popup-info{background:#332d26;color:#f2ece0}
-  .leaflet-container a.popup-link{background:var(--sunset);color:#fff;margin-right:0}
-  .stop.alt-row{border-top:1px dashed rgba(127,127,127,.35)}
+  /* 맛집 */
+  .chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 0 10px}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 12px;font-size:13.5px;font-weight:600;cursor:pointer;color:var(--ink-2)}
+  .chip.on{background:var(--ink);border-color:var(--ink);color:var(--surface)}
+  .sortrow{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--ink-3);padding:0 2px 8px}
+  .sortrow button{border:none;background:none;font-size:13px;font-weight:700;color:var(--ink-2);cursor:pointer;padding:4px 0}
+  .fcard{display:flex;gap:12px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+  .fcard:active{background:var(--surface-2)}
+  .fcard.sel{background:var(--accent-soft);border-radius:12px;padding-left:10px;padding-right:10px}
+  .ficon{flex:0 0 40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;background:var(--surface-2)}
+  .f-body{flex:1;min-width:0}
+  .f-name{font-size:15.5px;font-weight:700;line-height:1.35}
+  .f-en{font-size:12.5px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .f-meta{font-size:13px;color:var(--ink-2);margin-top:3px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+  .star{color:var(--star);font-weight:800}
+  .f-go{flex:0 0 auto;font-size:12.5px;font-weight:700;color:var(--accent);text-decoration:none;padding:8px 10px;border-radius:10px;background:var(--accent-soft)}
+  .src{font-size:12px;color:var(--ink-3);line-height:1.5;padding:12px 2px 0}
 </style>
 </head>
 <body>
 <div id="app">
-  <header>
-    <div class="title-row"><a href="./" class="back-btn" aria-label="여행 정보 페이지로 돌아가기">‹ 정보</a><h1>🌺 오아후</h1><span class="sub">1/29 – 2/1 · 엄마랑</span><button id="theme" class="hbtn" aria-label="다크모드 전환">🌙</button><button id="refresh" class="hbtn" aria-label="새로고침" onclick="location.reload()">↻</button></div>
-    <nav id="tabs"></nav>
-  </header>
   <div id="map"></div>
+  <div class="topbar">
+    <div class="bar">
+      <a href="./" class="icon-btn back" aria-label="여행 정보 페이지로 돌아가기">‹</a>
+      <div class="ttl"><h1>🌺 엄마랑 오아후</h1><p>2027. 1/29 – 2/1 · 와이키키 비치 타워</p></div>
+      <button id="theme" class="icon-btn" aria-label="다크모드 전환">🌙</button>
+    </div>
+    <nav id="tabs" class="tabs"></nav>
+  </div>
+  <div class="fabs" id="fabs">
+    <button class="fab" id="fab-loc" aria-label="내 위치"><span class="lbl">내 위치</span>📍</button>
+    <button class="fab" id="fab-route" aria-label="경로 보기"><span class="lbl">경로</span>🧭</button>
+    <button class="fab" id="fab-sat" aria-label="위성 사진"><span class="lbl">위성</span>🛰️</button>
+  </div>
   <div id="sheet"><div id="grab"></div><div id="scroll"><div id="sheetbody"></div></div></div>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
-const DAY_COLORS = ["#d97706","#9d174d","#c2410c","#6d28d9","#a21caf","#78350f","#ea580c","#0f766e","#1d4ed8"];
-
 const DAYS = [
  {d:0, label:"1/29", dow:"금", name:"출발 ✈️", stops:[
    {t:"6:00 PM", n:"인천공항 제2여객터미널 도착", m:"대한항공은 2터미널! 출발 약 3시간 전 도착 권장. 여권 2개·ESTA 승인 확인. 비즈니스(프레스티지) 전용 체크인 카운터에서 수하물 부치기 — 우선 수하물 태그 확인. 어머니가 만 70세 이상이면 교통약자 우대출구(동반 1인 포함)로 출국 심사 줄을 줄일 수 있음", dest:"인천국제공항 제2여객터미널", lat:37.4692, lng:126.4505},
@@ -176,297 +215,325 @@ const DAYS = [
    {t:"11:40 AM", n:"KE054 출발", m:"호놀룰루 11:40 → 2/2(화) 인천 17:35. 787-10 프레스티지 스위트 2.0(문은 비행 중 열어 둠)", dest:"Daniel K. Inouye International Airport Terminal 2, Honolulu, HI", lat:21.3245, lng:-157.9251},
  ]},
 ];
+const FOOD = [{"n":"Morimoto Asia Waikiki","k":"모리모토 아시아 · 범아시아 요리","c":"fine","g":4.4,"r":1588,"p":3,"d":30,"lat":21.27431,"lng":-157.82401,"pid":"ChIJ55O3I3dyAHwRzK30t9stCAY"},{"n":"Eggs 'n Things - Waikiki Beach Eggspress","k":"에그스앤띵스 · 팬케이크 아침","c":"brk","g":4.1,"r":5254,"p":2,"d":64,"lat":21.27487,"lng":-157.82427,"pid":"ChIJ9Wgk33ZyAHwRRyc0nsAGw7s"},{"n":"Cheeseburger In Paradise","k":"치즈버거 인 파라다이스 · 버거·아침 (1/30 아침)","c":"brk","g":4.2,"r":7114,"p":2,"d":66,"lat":21.27391,"lng":-157.82378,"pid":"ChIJzV74MXdyAHwR4UJpdpOg2FI"},{"n":"Mugen","k":"무겐 · 프렌치-일식 코스","c":"fine","g":4.8,"r":167,"p":null,"d":102,"lat":21.27518,"lng":-157.82445,"pid":"ChIJs6MDyxBzAHwRDKQRJxz4XxI"},{"n":"M.A.C. 24/7 Restaurant and Bar","k":"맥 24/7 · 24시간 미국식","c":"meal","g":4.2,"r":2795,"p":2,"d":198,"lat":21.27543,"lng":-157.82217,"pid":"ChIJBUC3b3dyAHwRNu9h5TJugBg"},{"n":"Blue Ocean Seafood & Steak","k":"블루 오션 · 해산물·스테이크","c":"meal","g":4.0,"r":1882,"p":1,"d":200,"lat":21.27626,"lng":-157.82339,"pid":"ChIJu0hqCHdyAHwRO7f0URNbRRQ"},{"n":"Me Bar-B-Que","k":"미 바비큐 · 한식 플레이트 포장","c":"quick","g":4.2,"r":1327,"p":1,"d":207,"lat":21.27636,"lng":-157.8239,"pid":"ChIJjfo4AXdyAHwRG9tTvmxL4I4"},{"n":"Five Star Poke","k":"파이브 스타 포케 · 포케 덮밥","c":"quick","g":4.6,"r":821,"p":2,"d":218,"lat":21.27625,"lng":-157.82285,"pid":"ChIJC__rUw9zAHwRTYUvSaSUgwE"},{"n":"Maguro Spot","k":"마구로 스팟 · 포케 덮밥 (줄 김)","c":"quick","g":4.6,"r":3738,"p":1,"d":219,"lat":21.27645,"lng":-157.82346,"pid":"ChIJLS10qHdyAHwRICdWt7B4_8M"},{"n":"Hy's Steak House","k":"하이스 스테이크하우스 · 정통 스테이크","c":"fine","g":4.5,"r":2626,"p":4,"d":240,"lat":21.2766,"lng":-157.82325,"pid":"ChIJ7TIrpHdyAHwRMrvuW2g2go4"},{"n":"Sam's Kitchen","k":"샘스 키친 · 하와이식 플레이트 포장","c":"quick","g":4.3,"r":1964,"p":1,"d":264,"lat":21.27687,"lng":-157.82395,"pid":"ChIJV5InCoptAHwR00prRtgFBC4"},{"n":"Pit Stop Hawaii Food Truck","k":"핏스탑 푸드트럭 · 타코·버거","c":"quick","g":4.8,"r":1971,"p":1,"d":279,"lat":21.27693,"lng":-157.8245,"pid":"ChIJT6d7o5ZzAHwR-9FNGAmcwu4"},{"n":"Tikis Grill & Bar","k":"티키스 그릴 · 바다 전망 하와이 요리","c":"meal","g":4.7,"r":15889,"p":2,"d":279,"lat":21.27216,"lng":-157.82285,"pid":"ChIJpeekwXByAHwRmkqRkpULgRM"},{"n":"Lulu's Waikiki","k":"루루스 와이키키 · 바다 전망 아침·식사","c":"brk","g":4.4,"r":7397,"p":2,"d":309,"lat":21.27192,"lng":-157.82268,"pid":"ChIJ0zgno3ByAHwRTctl9GVdzCE"},{"n":"Tucker & Bevvy","k":"터커 앤 베비 · 샌드위치·샐러드","c":"quick","g":4.0,"r":359,"p":null,"d":337,"lat":21.27176,"lng":-157.8224,"pid":"ChIJZaiy7XhyAHwRqpTaH9bD0U4"},{"n":"Teddy's Bigger Burgers","k":"테디스 버거 · 수제 버거","c":"quick","g":4.1,"r":3240,"p":2,"d":366,"lat":21.27177,"lng":-157.82181,"pid":"ChIJ58CUmHByAHwRQ4EXa1eulbs"},{"n":"DECK. at Queen Kapiʻolani Hotel","k":"덱 · 다이아몬드헤드 전망 식사","c":"meal","g":4.4,"r":4531,"p":2,"d":409,"lat":21.27185,"lng":-157.82106,"pid":"ChIJq2YK2wxzAHwRjqwRHpz1zv0"},{"n":"Pai's Deli","k":"파이스 델리 · 샌드위치","c":"quick","g":4.7,"r":298,"p":1,"d":493,"lat":21.27718,"lng":-157.82759,"pid":"ChIJy0PC1XVyAHwROzYlciH5Ij0"},{"n":"STRIPSTEAK Waikiki","k":"스트립스테이크 · 고급 스테이크","c":"fine","g":4.4,"r":1634,"p":4,"d":495,"lat":21.27815,"lng":-157.82653,"pid":"ChIJZRv-eXZyAHwRwvGuovN4Rj0"},{"n":"Eating House 1849 Waikiki - International Market Place","k":"이팅 하우스 1849 · 하와이 퓨전","c":"fine","g":4.4,"r":1336,"p":null,"d":499,"lat":21.27838,"lng":-157.82622,"pid":"ChIJ4X6ocHZyAHwREPWYAjpiYYg"},{"n":"Duke's Waikiki","k":"듀크스 와이키키 · 해변 전망 해산물","c":"meal","g":4.4,"r":19757,"p":2,"d":501,"lat":21.2769,"lng":-157.82789,"pid":"ChIJy0PC1XVyAHwR8cngoeHh_v8"},{"n":"Maui Brewing Co. Waikiki","k":"마우이 브루잉 · 수제 맥주·식사","c":"meal","g":4.1,"r":4889,"p":2,"d":515,"lat":21.27788,"lng":-157.8272,"pid":"ChIJewbK33VyAHwR-Q9SxtLubow"},{"n":"Banan Waikiki Beach Shack","k":"바난 · 바나나 소프트아이스크림","c":"brk","g":4.5,"r":843,"p":null,"d":515,"lat":21.27728,"lng":-157.82778,"pid":"ChIJ3TLelUBzAHwRS_RrHXcBucw"},{"n":"Kona Coffee Purveyors","k":"코나 커피 퍼베이어스 · 커피·크루아상","c":"brk","g":4.4,"r":4222,"p":2,"d":517,"lat":21.27883,"lng":-157.82562,"pid":"ChIJvX-ocHZyAHwRqi3lYt8pNdA"},{"n":"The Cheesecake Factory","k":"치즈케이크 팩토리 (1/30 저녁)","c":"meal","g":4.2,"r":9507,"p":2,"d":535,"lat":21.27757,"lng":-157.82778,"pid":"ChIJpUw6wnVyAHwRUYU-wF5il_M"},{"n":"Kuhio Avenue Food Hall","k":"쿠히오 애비뉴 푸드홀 · 여러 가게 모음","c":"quick","g":4.1,"r":263,"p":2,"d":542,"lat":21.27898,"lng":-157.82588,"pid":"ChIJe07Iz21zAHwRef8xi74ymoA"},{"n":"Hawaiian Aroma Caffe At Beachcomber Waikiki","k":"하와이안 아로마 카페 · 브런치","c":"brk","g":4.2,"r":789,"p":2,"d":549,"lat":21.27819,"lng":-157.82732,"pid":"ChIJ9RGi3XVyAHwRj9kLmAZv3a8"},{"n":"Azure","k":"아주르 · 해변 해산물 코스","c":"fine","g":4.3,"r":526,"p":3,"d":562,"lat":21.27682,"lng":-157.82862,"pid":"ChIJy6_Yk3VyAHwRZh2DoGCmsCE"},{"n":"SURF N TURF TACOS WAIKIKI","k":"서프 앤 터프 타코 · 타코","c":"quick","g":4.2,"r":2078,"p":2,"d":569,"lat":21.2793,"lng":-157.82569,"pid":"ChIJI2sEInZyAHwRZPwNJF9HxFc"},{"n":"Mai Tai Bar","k":"마이타이 바 · 핑크 호텔 해변 바","c":"meal","g":4.3,"r":2065,"p":2,"d":577,"lat":21.2768,"lng":-157.82879,"pid":"ChIJy6_Yk3VyAHwRr4Sy-mNwfiA"},{"n":"Herringbone Waikiki","k":"헤링본 · 해산물·브런치","c":"fine","g":4.2,"r":1269,"p":3,"d":577,"lat":21.27888,"lng":-157.82678,"pid":"ChIJBzfsc3ZyAHwRcBOjm3eRBQ0"},{"n":"HIDEOUT","k":"하이드아웃 · 루프톱 식사·바","c":"meal","g":4.4,"r":1181,"p":2,"d":609,"lat":21.27943,"lng":-157.82636,"pid":"ChIJ0aAfHXZyAHwR2Er_IvPY3p4"},{"n":"Marugame Udon","k":"마루가메 우동 · 우동 (줄 김·저렴)","c":"quick","g":4.5,"r":13516,"p":1,"d":611,"lat":21.27965,"lng":-157.82584,"pid":"ChIJrRngH3ZyAHwRiIlE2K7Fhe4"},{"n":"Paia Fish Market Waikiki","k":"파이아 피시 마켓 · 생선 플레이트","c":"meal","g":4.6,"r":4716,"p":2,"d":622,"lat":21.27954,"lng":-157.8264,"pid":"ChIJ8WLr0MBzAHwRVWfHLE9A4F4"},{"n":"Basalt","k":"바살트 · 브런치·식사","c":"brk","g":4.4,"r":1975,"p":2,"d":634,"lat":21.27942,"lng":-157.82689,"pid":"ChIJPU1pAnZyAHwRtMaOx_TI54o"},{"n":"ALOHA TABLE Waikiki","k":"알로하 테이블 · 하와이 퓨전","c":"meal","g":4.2,"r":1374,"p":2,"d":639,"lat":21.2786,"lng":-157.82811,"pid":"ChIJVaAY9nVyAHwRBfHr1gxVdSk"},{"n":"SKY Waikiki Raw & Bar","k":"스카이 와이키키 · 루프톱 스테이크","c":"fine","g":4.1,"r":3057,"p":3,"d":647,"lat":21.27872,"lng":-157.8281,"pid":"ChIJj81C73VyAHwR5m0dowZ5nMo"},{"n":"Wolfgang's Steakhouse Waikiki","k":"울프강 스테이크하우스","c":"fine","g":4.2,"r":4619,"p":4,"d":650,"lat":21.27833,"lng":-157.82853,"pid":"ChIJpUw6wnVyAHwRzET_WIb4lVo"},{"n":"Slice of Waikiki","k":"슬라이스 오브 와이키키 · 조각 피자","c":"quick","g":4.0,"r":1082,"p":null,"d":686,"lat":21.27953,"lng":-157.82763,"pid":"ChIJ2coYFIptAHwRwnFVR-U3FmI"},{"n":"Sweet Home Cafe Waikiki","k":"스위트 홈 카페 · 대만식 훠궈","c":"meal","g":4.6,"r":121,"p":null,"d":724,"lat":21.28042,"lng":-157.82671,"pid":"ChIJHYK98IltAHwRIT7ernR7MoY"},{"n":"RumFire","k":"럼파이어 · 해변 바·식사","c":"meal","g":4.2,"r":2374,"p":2,"d":725,"lat":21.2771,"lng":-157.83022,"pid":"ChIJiS0BpXVyAHwRF0LyWnKf2O8"},{"n":"ZIGU","k":"지구 · 일본식 이자카야","c":"meal","g":4.5,"r":1388,"p":3,"d":728,"lat":21.28048,"lng":-157.82666,"pid":"ChIJJTBm8IltAHwRC1Sq6-nkLHc"},{"n":"natuRe waikiki","k":"네이처 와이키키 · 프렌치 코스","c":"fine","g":4.6,"r":487,"p":null,"d":729,"lat":21.2805,"lng":-157.82665,"pid":"ChIJjTY7Tn1tAHwR5y3N4NuH4AU"},{"n":"Heavenly Island Lifestyle","k":"헤븐리 · 하와이 재료 브런치","c":"brk","g":4.4,"r":3692,"p":2,"d":731,"lat":21.27989,"lng":-157.82785,"pid":"ChIJ__2UB4ptAHwRGgj56TYrvlg"},{"n":"Penny's Waikiki Malasadas","k":"페니스 말라사다 · 하와이식 도넛","c":"brk","g":4.4,"r":610,"p":1,"d":745,"lat":21.27862,"lng":-157.82947,"pid":"ChIJEwHJ7H1FAHwRJS96Tja1bU0"},{"n":"Barefoot Beach Cafe @ Queen's Surf Beach","k":"베어풋 비치 카페 · 해변 앞 아침·간단식","c":"brk","g":4.4,"r":4960,"p":2,"d":746,"lat":21.26791,"lng":-157.82247,"pid":"ChIJ169Y-W9yAHwR0hctkStyPSg"},{"n":"Topped Waikiki 2.0(korean cuisine)","k":"톱드 와이키키 · 한식","c":"meal","g":4.5,"r":810,"p":2,"d":778,"lat":21.27999,"lng":-157.82845,"pid":"ChIJ5xXNJqNtAHwRnbP9U5UhenY"},{"n":"UMI by Vikram Garg","k":"우미 · 파인다이닝","c":"fine","g":4.1,"r":148,"p":null,"d":826,"lat":21.27809,"lng":-157.83078,"pid":"ChIJzWz54DpzAHwRfKdaKrfX7B4"},{"n":"Halekulani Bakery","k":"할레쿨라니 베이커리 · 빵·디저트","c":"brk","g":4.4,"r":371,"p":null,"d":850,"lat":21.27826,"lng":-157.83094,"pid":"ChIJ2z9TN6hzAHwRt9os1DXU09g"},{"n":"Tonkatsu Tamafuji","k":"돈카츠 타마후지 · 돈가스 (줄 김)","c":"meal","g":4.5,"r":1686,"p":2,"d":863,"lat":21.27504,"lng":-157.81549,"pid":"ChIJb757K3lyAHwRvD4oI9HHNhI"},{"n":"House Without A Key","k":"하우스 위다웃 어 키 · 해넘이 훌라 공연","c":"fine","g":4.4,"r":2792,"p":3,"d":907,"lat":21.2775,"lng":-157.83194,"pid":"ChIJJVGzGXVyAHwRNEf8WeLIEw8"},{"n":"Denny's Restaurant","k":"데니스 · 24시간 패밀리","c":"brk","g":4.3,"r":4794,"p":1,"d":912,"lat":21.27842,"lng":-157.83153,"pid":"ChIJOc9TEXVyAHwRwNQTepCLSuE"},{"n":"Yard House","k":"야드 하우스 · 맥주·미국식","c":"meal","g":4.5,"r":7819,"p":2,"d":926,"lat":21.27908,"lng":-157.83127,"pid":"ChIJx9yme3VyAHwRe_ohxznO4aQ"},{"n":"Mahina & Sun’s","k":"마히나 앤 선스 · 하와이 재료 요리","c":"meal","g":4.3,"r":750,"p":null,"d":937,"lat":21.28187,"lng":-157.82818,"pid":"ChIJtZOkMIptAHwR1em-zmH1jK8"},{"n":"Orchids","k":"오키드 · 할레쿨라니 브런치","c":"fine","g":4.5,"r":1325,"p":4,"d":942,"lat":21.27755,"lng":-157.83228,"pid":"ChIJJVGzGXVyAHwRQEkrJEPtCGE"},{"n":"Ruth's Chris Steak House","k":"루스 크리스 스테이크하우스","c":"fine","g":4.5,"r":3218,"p":4,"d":943,"lat":21.27908,"lng":-157.83146,"pid":"ChIJx9yme3VyAHwRCSuD84uX3WM"},{"n":"Roy's Waikiki","k":"로이스 · 하와이 퓨전","c":"fine","g":4.5,"r":2410,"p":3,"d":945,"lat":21.27864,"lng":-157.83176,"pid":"ChIJx9yme3VyAHwRvSmxR96Ys3U"},{"n":"La Mer","k":"라 메르 · 프렌치 파인다이닝","c":"fine","g":4.5,"r":459,"p":4,"d":953,"lat":21.27776,"lng":-157.83231,"pid":"ChIJJVGzGXVyAHwRZtmDQsrEixE"},{"n":"Ginza Bairin Tonkatsu & Yoshoku Bistro","k":"긴자 바이린 · 돈가스","c":"meal","g":4.3,"r":2185,"p":2,"d":960,"lat":21.28,"lng":-157.83095,"pid":"ChIJKUAAneNzAHwRzsl6wWM2x9k"},{"n":"Rainbow Drive-In","k":"레인보우 드라이브인 · 로코모코 원조급","c":"quick","g":4.3,"r":8125,"p":1,"d":971,"lat":21.27594,"lng":-157.81456,"pid":"ChIJSanEMX9yAHwRYb7nn-OlbbU"},{"n":"Kani Ka Pila Grille","k":"카니카필라 그릴 · 라이브 음악","c":"meal","g":4.3,"r":732,"p":2,"d":1010,"lat":21.27849,"lng":-157.83256,"pid":"ChIJ97z1OXVyAHwRBMb55oD16W0"},{"n":"Hard Rock Cafe Honolulu","k":"하드록 카페 · 미국식","c":"meal","g":4.4,"r":7661,"p":2,"d":1015,"lat":21.28094,"lng":-157.83074,"pid":"ChIJjZZUhIptAHwRe6LV41_xgc4"},{"n":"Side Street Inn on Beach Walk","k":"사이드 스트리트 인 · 현지식 큰 접시","c":"meal","g":4.6,"r":1571,"p":2,"d":1020,"lat":21.28082,"lng":-157.83093,"pid":"ChIJ_cwZoYBtAHwRI6Ykbv5JdqY"},{"n":"Monkeypod Kitchen - Waikiki","k":"몽키팟 키친 와이키키","c":"meal","g":4.3,"r":2387,"p":2,"d":1028,"lat":21.27814,"lng":-157.83292,"pid":"ChIJVVWFMXVyAHwRu6deAcHT9_k"},{"n":"Tommy Bahama Restaurant & Bar","k":"토미 바하마 · 루프톱 식사","c":"meal","g":4.6,"r":3079,"p":3,"d":1032,"lat":21.28113,"lng":-157.83076,"pid":"ChIJ60dbjoptAHwRsfyIkuoSiq4"},{"n":"The Reef Bar & Market Grill","k":"리프 바 · 해변 그릴","c":"meal","g":4.0,"r":448,"p":null,"d":1038,"lat":21.27826,"lng":-157.83296,"pid":"ChIJc8EALXVyAHwReK0hlChUqo8"},{"n":"Ramen Nakamura","k":"라멘 나카무라 · 라멘","c":"quick","g":4.0,"r":2305,"p":1,"d":1040,"lat":21.28128,"lng":-157.83071,"pid":"ChIJXV4pjIptAHwR2roQPIo_CcA"},{"n":"Eggs 'n Things Saratoga","k":"에그스앤띵스 사라토가점 · 팬케이크","c":"brk","g":4.2,"r":4843,"p":2,"d":1073,"lat":21.28126,"lng":-157.83119,"pid":"ChIJnS1dUfNtAHwRc3sZ4YzEfHQ"},{"n":"Steak Shack","k":"스테이크 쉑 · 해변 스테이크 도시락","c":"quick","g":4.5,"r":3226,"p":1,"d":1076,"lat":21.27792,"lng":-157.83351,"pid":"ChIJI4jo0gpyAHwRVQgjGp2BOFA"},{"n":"Uncle Bo's Pupu Bar & Grill","k":"엉클 보스 · 하와이식 안주·식사","c":"meal","g":4.5,"r":1723,"p":2,"d":1094,"lat":21.27773,"lng":-157.81383,"pid":"ChIJvy3uXn9yAHwR8nYZNiN7x9U"}];
+const DAY_COLORS = ["#d97706","#be185d","#0e7490","#7c3aed","#475569"];
+const FOOD_TAB = DAYS.length;            // 마지막 탭 = 맛집
+const FOOD_CATS = {
+  all:{t:'전체'},
+  brk:{t:'아침·카페', e:'☕', c:'#f59e0b'},
+  quick:{t:'간편·포장', e:'🥡', c:'#10b981'},
+  meal:{t:'식사', e:'🍽️', c:'#3182f6'},
+  fine:{t:'분위기·고급', e:'🥂', c:'#8b5cf6'},
+};
 
-const map = L.map('map',{zoomControl:false});
-L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{
-  attribution:'© Esri', maxZoom:18
-}).addTo(map);
-L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}',{
-  maxZoom:18
-}).addTo(map);
-L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{
-  maxZoom:18
-}).addTo(map);
+// ── 지도 ──
+const map = L.map('map',{zoomControl:false, attributionControl:true});
+const BASE_LIGHT = 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png';
+const BASE_DARK  = 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png';
+const ATTR = '© OpenStreetMap · © CARTO';
+let baseLayer = null, satOn = false;
+const satLayers = [
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{attribution:'© Esri',maxZoom:19}),
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{maxZoom:19}),
+];
+function setBase(){
+  if(baseLayer) map.removeLayer(baseLayer);
+  satLayers.forEach(l=>map.removeLayer(l));
+  if(satOn){ satLayers.forEach(l=>l.addTo(map)); baseLayer=null; return; }
+  const dark = document.documentElement.dataset.theme==='dark';
+  baseLayer = L.tileLayer(dark?BASE_DARK:BASE_LIGHT,{attribution:ATTR,subdomains:'abcd',maxZoom:20}).addTo(map);
+}
+setBase();
+const syncNear=()=>document.getElementById('map').classList.toggle('near', map.getZoom()>=17);
+map.on('zoomend',syncNear);
 
-// 숙소 — 매일 0번 지점으로 표시(render에서). 별도 상수
-const HOME = {n:"숙소 · 와이키키 비치 타워", addr:"2470 Kalakaua Ave, Honolulu",
-  lat:21.2745, lng:-157.8238, dest:"2470 Kalakaua Ave, Honolulu, HI 96815"};
-// 항상 표시할 기준점 — 없음
-const BASES = [];
-BASES.forEach(b=>{
-  const mk = L.marker([b.lat,b.lng],{
-    icon:L.divIcon({className:'', iconSize:[0,0], html:`<div class="base-pin">${b.label}</div>`}),
-    zIndexOffset:1000
-  }).addTo(map);
-  mk.bindPopup(`<div class="popup-name">${b.n}</div><div class="popup-note">${b.addr}</div>
-    <a class="popup-go" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(b.dest)}" target="_blank">🚗 길찾기</a><a class="popup-go popup-info" href="https://www.google.com/maps/search/${encodeURIComponent(b.q)}/@${b.lat},${b.lng},16z" target="_blank">ℹ️ 구글 정보보기</a>`);
-});
+const HOME = {n:"숙소 · 와이키키 비치 타워", lat:21.2745, lng:-157.8238, dest:"2470 Kalakaua Ave, Honolulu, HI 96815"};
 
 let markers = [];
 let routeLayer = L.layerGroup().addTo(map);
 let routeOn = false;
-let renderGen = 0;        // 렌더 세대 — 탭 전환 시 지난 비동기 요청 무시용
-const legCache = {};       // OSRM 응답 캐시 (같은 구간 재요청 방지)
+let renderGen = 0;
+const legCache = {};
 let cur = defaultDay();
-
-// 좌측 상단 경로 on/off 버튼
-const RouteControl = L.Control.extend({
-  options:{position:'topleft'},
-  onAdd(){
-    const b = L.DomUtil.create('button','route-btn');
-    const sync = ()=>{ b.textContent = routeOn?'🧭 경로 ON':'🧭 경로 OFF'; b.classList.toggle('off',!routeOn); };
-    sync();
-    L.DomEvent.on(b,'click',L.DomEvent.stop).on(b,'click',()=>{ routeOn=!routeOn; sync(); render(cur,true); });
-    return b;
-  }
-});
-map.addControl(new RouteControl());
-
-// 내 위치
-let meMarker=null, meCircle=null, locBtn=null;
-function showMe(lat,lng,acc){
-  if(meMarker) meMarker.setLatLng([lat,lng]);
-  else meMarker=L.marker([lat,lng],{interactive:false,zIndexOffset:2000,
-    icon:L.divIcon({className:'',iconSize:[18,18],iconAnchor:[9,9],html:'<div class="me-dot"></div>'})}).addTo(map);
-  if(meCircle) meCircle.setLatLng([lat,lng]).setRadius(acc);
-  else meCircle=L.circle([lat,lng],{radius:acc,color:'#1d4ed8',weight:1,opacity:.4,
-    fillColor:'#3b82f6',fillOpacity:.12,interactive:false}).addTo(map);
-}
-function locate(fly,manual){
-  if(!navigator.geolocation){ if(manual) alert('이 브라우저는 위치를 지원하지 않아요.'); return; }
-  if(locBtn) locBtn.classList.add('busy');
-  navigator.geolocation.getCurrentPosition(
-    p=>{ locBtn&&locBtn.classList.remove('busy');
-      const c=p.coords; showMe(c.latitude,c.longitude,c.accuracy);
-      if(fly) map.setView([c.latitude,c.longitude], Math.max(map.getZoom(),14),{animate:true}); },
-    e=>{ locBtn&&locBtn.classList.remove('busy');
-      if(manual) alert('위치를 가져올 수 없어요. 브라우저 위치 권한을 확인해 주세요.'); },
-    {enableHighAccuracy:true, timeout:10000, maximumAge:5000}
-  );
-}
-const LocateControl = L.Control.extend({
-  options:{position:'topleft'},
-  onAdd(){
-    const b=L.DomUtil.create('button','loc-btn');
-    b.textContent='📍'; b.title='내 위치';
-    locBtn=b;
-    L.DomEvent.on(b,'click',L.DomEvent.stop).on(b,'click',()=>locate(true,true));
-    return b;
-  }
-});
-map.addControl(new LocateControl());
+if(location.hash==='#food') cur = DAYS.length;
+let foodCat = 'all', foodSort = 'dist', foodSel = null;
 
 function defaultDay(){
-  const today = new Date();
-  const trip = new Date(2027,0,29); // Jan 29 2027
-  const diff = Math.floor((today - trip)/86400000);
-  return diff<=0 ? 0 : Math.min(diff+1, DAYS.length-1);  // 0=출발 탭, 1/29 도착은 1번
+  const diff = Math.floor((new Date() - new Date(2027,0,29))/86400000);
+  return diff<=0 ? 0 : Math.min(diff+1, DAYS.length-1);
 }
-
-function pinIcon(color,num){
-  return L.divIcon({
-    className:'', iconSize:[30,30], iconAnchor:[15,28], popupAnchor:[0,-26],
-    html:`<div class="pin" style="background:${color}"><span>${num}</span></div>`
-  });
+function esc(s){ return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function pinIcon(color,label){
+  return L.divIcon({className:'', iconSize:[32,32], iconAnchor:[16,30], popupAnchor:[0,-28],
+    html:`<div class="pin" style="background:${color}"><span>${label}</span></div>`});
 }
-
 function legInfo(a,b){
   const R=6371, rad=x=>x*Math.PI/180;
   const dLat=rad(b.lat-a.lat), dLng=rad(b.lng-a.lng);
   const h=Math.sin(dLat/2)**2 + Math.cos(rad(a.lat))*Math.cos(rad(b.lat))*Math.sin(dLng/2)**2;
-  const straight=2*R*Math.asin(Math.sqrt(h));    // 직선 km
-  const walk = straight < 1.0;                    // 1km 미만 = 도보권
-  const min = walk
-    ? Math.max(2, Math.round(straight/4.5*60))    // 도보 4.5km/h
-    : Math.max(3, Math.round(straight*1.3/65*60/5)*5); // 차 65km/h, 굽이 1.3배, 5분 단위
+  const straight=2*R*Math.asin(Math.sqrt(h));
+  const walk = straight < 1.0;
+  const min = walk ? Math.max(2, Math.round(straight/4.5*60)) : Math.max(3, Math.round(straight*1.3/65*60/5)*5);
   return {walk, min, icon: walk?'🚶':'🚗'};
 }
-function fmtMin(m){
-  if(m<60) return `${m}분`;
-  const h=Math.floor(m/60), mm=m%60;
-  return mm ? `${h}시간 ${mm}분` : `${h}시간`;
-}
+function fmtMin(m){ if(m<60) return `${m}분`; const h=Math.floor(m/60), mm=m%60; return mm?`${h}시간 ${mm}분`:`${h}시간`; }
 function parseT(t){
-  const m=String(t).trim().match(/(\d+):(\d+)\s*(AM|PM)/i);
-  if(!m) return null;
-  let h=(+m[1])%12; if(/pm/i.test(m[3])) h+=12;
-  return h*60 + (+m[2]);
+  const m=String(t).trim().match(/(\d+):(\d+)\s*(AM|PM)/i); if(!m) return null;
+  let h=(+m[1])%12; if(/pm/i.test(m[3])) h+=12; return h*60+(+m[2]);
 }
-function fmtT(mins){
-  mins=((Math.round(mins)%1440)+1440)%1440;
-  const h=Math.floor(mins/60), mm=mins%60, ap=h>=12?'PM':'AM', h12=h%12||12;
-  return `${h12}:${String(mm).padStart(2,'0')} ${ap}`;
-}
-// 도착 – 출발 (체류) 표시. 출발 = 다음 도착 − 이동시간
+// 24시간 표기(한국식) — 데이터는 AM/PM 그대로 두고 화면에서만 바꾼다
+function fmtT(mins){ mins=((Math.round(mins)%1440)+1440)%1440; return `${String(Math.floor(mins/60)).padStart(2,'0')}:${String(mins%60).padStart(2,'0')}`; }
+function showT(t){ const v=parseT(t); return v==null?t:fmtT(v); }
 function setRange(el, arr, nextArr, drive){
   if(el==null||arr==null||nextArr==null) return;
   let dep=nextArr-drive; if(dep<arr) dep=arr;
   const stay=dep-arr;
-  el.innerHTML = `${fmtT(arr)} – ${fmtT(dep)}` + (stay>=3?` <span class="stay">(${fmtMin(stay)})</span>`:'');
+  el.innerHTML = `${fmtT(arr)} – ${fmtT(dep)}` + (stay>=3?` <span class="stay">· ${fmtMin(stay)} 머묾</span>`:'');
 }
-function badge(pos,html){
-  return L.marker(pos,{interactive:false,zIndexOffset:500,
-    icon:L.divIcon({className:'',iconSize:[0,0],html:`<div class="leg-badge">${html}</div>`})});
-}
-// 구간 그리기: 즉시 직선(추정)으로 그린 뒤, 자동차 구간은 OSRM 실도로로 교체
-async function drawLeg(a,b,color,g,legEl,idx,gen,prefix,fixedMin,timeEl,arrMin,nextArrMin){
-  prefix = prefix || '';
+async function drawLeg(a,b,color,g,legEl,idx,gen,fixedMin,timeEl,arrMin,nextArrMin){
   const straight=L.polyline([[a.lat,a.lng],[b.lat,b.lng]],
-    g.walk ? {color:'#292524',weight:3,opacity:.85,dashArray:'2,8',lineCap:'round'}
-           : {color,weight:4,opacity:.7});
+    g.walk ? {color:'#4e5968',weight:3,opacity:.85,dashArray:'2,8',lineCap:'round'} : {color,weight:5,opacity:.6});
   straight.addTo(routeLayer);
-  if(g.walk) return;                          // 도보는 실도로 라우팅 안 함
-
+  if(g.walk) return;
   const key=`${a.lng},${a.lat};${b.lng},${b.lat}`;
   try{
     let rt=legCache[key];
     if(!rt){
-      await new Promise(r=>setTimeout(r,idx*250));   // 공개서버 배려용 약간의 간격
+      await new Promise(r=>setTimeout(r,idx*250));
       if(gen!==renderGen) return;
-      const url=`https://router.project-osrm.org/route/v1/driving/${key}?overview=full&geometries=geojson`;
-      const res=await fetch(url); if(!res.ok) throw 0;
+      const res=await fetch(`https://router.project-osrm.org/route/v1/driving/${key}?overview=full&geometries=geojson`);
+      if(!res.ok) throw 0;
       const j=await res.json(); rt=j.routes&&j.routes[0]; if(!rt) throw 0;
       legCache[key]=rt;
     }
-    if(gen!==renderGen) return;               // 그새 탭이 바뀜 → 폐기
-    const line=rt.geometry.coordinates.map(c=>[c[1],c[0]]);
+    if(gen!==renderGen) return;
+    routeLayer.removeLayer(straight);
+    L.polyline(rt.geometry.coordinates.map(c=>[c[1],c[0]]),{color,weight:5,opacity:.85}).addTo(routeLayer);
     const m=Math.max(1, rt.duration/60);
     const disp=fixedMin||(m<15?Math.round(m):Math.round(m/5)*5);
-    routeLayer.removeLayer(straight);
-    L.polyline(line,{color,weight:4,opacity:.85}).addTo(routeLayer);
-    if(legEl) legEl.textContent=`${prefix}🚗 ${fmtMin(disp)}`;
-    if(timeEl) setRange(timeEl, arrMin, nextArrMin, disp);   // 실도로 시간으로 도착–출발 갱신
-  }catch(e){ /* 실패 시 직선 추정 유지 */ }
+    if(legEl) legEl.textContent=`🚗 ${fmtMin(disp)}`;
+    if(timeEl) setRange(timeEl, arrMin, nextArrMin, disp);
+  }catch(e){}
 }
-// 길찾기: 좌표가 정확한 스톱은 좌표로 직행(정밀). dest(주소/상호)가 있으면 그걸로 — 추정 좌표 보정용
-function gmaps(s){
-  const d = s.dest ? encodeURIComponent(s.dest) : `${s.lat},${s.lng}`;
-  return `https://www.google.com/maps/dir/?api=1&destination=${d}`;
-}
+function gmaps(s){ const d = s.dest ? encodeURIComponent(s.dest) : `${s.lat},${s.lng}`; return `https://www.google.com/maps/dir/?api=1&destination=${d}`; }
 function ginfo(s){
   const q = s.dest ? encodeURIComponent(s.dest) : encodeURIComponent(s.n.replace(/\s*\([^)]*\)/g,'').trim());
   return `https://www.google.com/maps/search/${q}/@${s.lat},${s.lng},16z`;
 }
-
-function render(i,keepView){
-  cur = i;
-  const gen = ++renderGen;
+function acts(s){
+  return `<a class="act pri" href="${gmaps(s)}" target="_blank" onclick="event.stopPropagation()">🚗 길찾기</a>`+
+    `<a class="act" href="${ginfo(s)}" target="_blank" onclick="event.stopPropagation()">구글 지도</a>`+
+    (s.link?`<a class="act hot" href="${s.link}" target="_blank" onclick="event.stopPropagation()">${s.linkLabel||'🔗 링크'}</a>`:'');
+}
+function clearMap(){ markers.forEach(m=>map.removeLayer(m)); markers=[]; routeLayer.clearLayers(); }
+function homeMarker(){
+  const mk=L.marker([HOME.lat,HOME.lng],{zIndexOffset:900,
+    icon:L.divIcon({className:'',iconSize:[0,0],html:'<div class="home-pin">🏠 숙소</div>'})}).addTo(map);
+  mk.bindPopup(`<div class="p-name">${HOME.n}</div><div class="p-note">2470 Kalakaua Ave · 체크인 16:00</div><div class="acts">${acts(HOME)}</div>`);
+  markers.push(mk); return mk;
+}
+function setTabs(i){
   document.querySelectorAll('.tab').forEach((b,j)=>b.classList.toggle('on', j===i));
-  markers.forEach(m=>map.removeLayer(m)); markers=[];
-  routeLayer.clearLayers();
-  const day = DAYS[i], color = DAY_COLORS[i];
-  document.documentElement.style.setProperty('--day', color);  // 그날 테마색
-  const sheet = document.getElementById('sheetbody');
-  sheet.innerHTML = '';
-  const bounds = [];
-  const home = HOME;
-  // 매일 0번 = 숙소(출발). 도착일(1/29)은 공항에서 오므로 0번 없음
-  const hasHome = i>1 && day.depart;
-  const list = hasHome
-    ? [{t:day.depart, n:"숙소 (출발)", m:day.prep, lat:home.lat, lng:home.lng, dest:home.dest, isHome:true}].concat(day.stops)
-    : day.stops.slice();
-  list.forEach((s,idx)=>{
-    const num = hasHome ? idx : idx+1;      // 숙소=0, 방문지=1..N
-    const label = s.isHome ? '🏠' : num;    // 숙소는 집 이모지로 표시
-    const mk = L.marker([s.lat,s.lng],{icon:pinIcon(color,label), zIndexOffset:s.isHome?800:0}).addTo(map);
-    mk.bindPopup(`<div class="popup-time">${s.t}</div><div class="popup-name">${s.n}</div>
-      <div class="popup-note">${s.m}</div>
-      <a class="popup-go" href="${gmaps(s)}" target="_blank">🚗 길찾기</a><a class="popup-go popup-info" href="${ginfo(s)}" target="_blank">ℹ️ 구글 정보보기</a>${s.link?`<a class="popup-go popup-link" href="${s.link}" target="_blank">${s.linkLabel||'🔗 링크'}</a>`:''}`);
-    markers.push(mk); bounds.push([s.lat,s.lng]);
-    const row = document.createElement('div');
-    row.className = 'stop' + (s.isHome?' home-row':'');
-    row.innerHTML = `<div class="stop-num" style="background:${color}">${label}</div>
-      <div class="stop-body"><div class="stop-time">${s.t}</div>
-      <div class="stop-name">${s.n}</div><div class="stop-note">${s.m}</div>${s.link?`<a class="row-link" href="${s.link}" target="_blank" onclick="event.stopPropagation()">${s.linkLabel||'🔗 링크'} ›</a>`:''}</div>`;
-    row.onclick = ()=>{ map.setView([s.lat,s.lng],13,{animate:true}); mk.openPopup(); };
-    sheet.appendChild(row);
-    // 같은 번호의 대안 후보(예: 저녁 후보 2곳) — 핀·목록 모두 같은 번호, 경로는 본 후보만
-    (s.alts||[]).forEach(a0=>{
-      const a = Object.assign({t:s.t}, a0);
-      const am = L.marker([a.lat,a.lng],{icon:pinIcon(color,label)}).addTo(map);
-      am.bindPopup(`<div class="popup-time">${a.t} · 같은 시간대 다른 후보</div><div class="popup-name">${a.n}</div>
-        <div class="popup-note">${a.m}</div>
-        <a class="popup-go" href="${gmaps(a)}" target="_blank">🚗 길찾기</a><a class="popup-go popup-info" href="${ginfo(a)}" target="_blank">ℹ️ 구글 정보보기</a>${a.link?`<a class="popup-go popup-link" href="${a.link}" target="_blank">${a.linkLabel||'🔗 링크'}</a>`:''}`);
-      markers.push(am); bounds.push([a.lat,a.lng]);
-      const ar = document.createElement('div');
-      ar.className = 'stop alt-row';
-      ar.innerHTML = `<div class="stop-num" style="background:${color}">${label}</div>
-        <div class="stop-body"><div class="stop-time">${a.t} <span class="stay">또는</span></div>
-        <div class="stop-name">${a.n}</div><div class="stop-note">${a.m}</div>${a.link?`<a class="row-link" href="${a.link}" target="_blank" onclick="event.stopPropagation()">${a.linkLabel||'🔗 링크'} ›</a>`:''}</div>`;
-      ar.onclick = ()=>{ map.setView([a.lat,a.lng],15,{animate:true}); am.openPopup(); };
-      sheet.appendChild(ar);
-    });
-    const timeEl = row.querySelector('.stop-time');
-    const next = list[idx+1];
-    if(s.isHome) timeEl.innerHTML = `${s.t} <span class="stay">출발</span>`;
-    else if(!next) timeEl.textContent = s.t;   // 마지막 지점: 도착만
-    if(next){
-      const g = legInfo(s,next);
-      const fixed = (s.isHome && next.fromHome) ? next.fromHome : undefined;
-      if(fixed) g.min = fixed;
-      if(!s.isHome) setRange(timeEl, parseT(s.t), parseT(next.t), g.min);   // 도착–출발(체류)
-      const leg = document.createElement('div');
-      leg.className='leg';
-      leg.textContent = `${g.icon} 약 ${fmtMin(g.min)}`;
-      sheet.appendChild(leg);
-      if(routeOn) drawLeg(s,next,color,g,leg,idx,gen,'',fixed, (s.isHome?null:timeEl), parseT(s.t), parseT(next.t));
-    }
-  });
-  if(!keepView) map.fitBounds(bounds,{padding:[36,36],maxZoom:12});
+  const t=document.querySelectorAll('.tab')[i]; if(t) t.scrollIntoView({inline:'nearest',block:'nearest',behavior:'smooth'});
 }
 
-const tabs = document.getElementById('tabs');
-DAYS.forEach((day,i)=>{
-  const b = document.createElement('button');
-  b.className='tab';
-  b.innerHTML = `${day.label} ${day.dow}<small>${day.name}</small>`;
-  b.onclick = ()=>render(i);
-  tabs.appendChild(b);
-});
-render(cur);
-document.querySelectorAll('.tab')[cur].scrollIntoView({inline:'center'});
-locate(false,false);   // 로딩 시 내 위치 표시(뷰는 그대로), 실패해도 조용히
+// ── 일정 탭 ──
+function render(i,keepView){
+  if(i===FOOD_TAB) return renderFood(keepView);
+  cur = i;
+  const gen = ++renderGen;
+  setTabs(i); clearMap();
+  document.getElementById('fab-route').style.display='';
+  const day = DAYS[i], color = DAY_COLORS[i%DAY_COLORS.length];
+  document.documentElement.style.setProperty('--day', color);
+  const sheet = document.getElementById('sheetbody');
+  sheet.innerHTML = `<div class="sh-head"><div class="k">${day.label}(${day.dow})</div><h2>${esc(day.name)}</h2></div>`;
+  const bounds = [];
+  const hasHome = i>1 && day.depart;
+  const list = hasHome
+    ? [{t:day.depart, n:"숙소에서 출발", m:day.prep, lat:HOME.lat, lng:HOME.lng, dest:HOME.dest, isHome:true}].concat(day.stops)
+    : day.stops.slice();
+  if(!list.length){ sheet.insertAdjacentHTML('beforeend','<div class="empty">아직 정한 코스가 없어요.</div>'); }
+  const addCard = (s,label,mk,isAlt)=>{
+    const card=document.createElement('div');
+    card.className='card'+(s.isHome?' home':'')+(isAlt?' alt':'');
+    card.innerHTML=`<div class="num" style="background:${color}">${label}</div><div class="c-body">
+      <div class="c-time">${showT(s.t)}${isAlt?'<span class="or">또는</span>':''}</div>
+      <div class="c-name">${esc(s.n)}</div><div class="c-note">${esc(s.m||'')}</div>
+      ${s.m&&s.m.length>60?'<div class="more">더 보기</div>':''}
+      ${s.link?`<a class="c-link" href="${s.link}" target="_blank" onclick="event.stopPropagation()">${s.linkLabel||'🔗 링크'} ›</a>`:''}
+      <div class="c-acts">${acts(s)}</div></div>`;
+    card.onclick=()=>{ const o=card.classList.toggle('open'); if(o){ focus(s.lat,s.lng,Math.max(map.getZoom(),14)); setTimeout(()=>mk.openPopup(),300); } };
+    sheet.appendChild(card);
+    return card;
+  };
+  list.forEach((s,idx)=>{
+    const num = hasHome ? idx : idx+1;
+    const label = s.isHome ? '🏠' : num;
+    const mk = L.marker([s.lat,s.lng],{icon:pinIcon(color,label), zIndexOffset:s.isHome?800:0}).addTo(map);
+    mk.bindPopup(`<div class="p-time">${showT(s.t)}</div><div class="p-name">${esc(s.n)}</div><div class="p-note">${esc(s.m||'')}</div><div class="acts">${acts(s)}</div>`,POP);
+    markers.push(mk); bounds.push([s.lat,s.lng]);
+    const card = addCard(s,label,mk,false);
+    (s.alts||[]).forEach(a0=>{
+      const a=Object.assign({t:s.t},a0);
+      const am=L.marker([a.lat,a.lng],{icon:pinIcon(color,label)}).addTo(map);
+      am.bindPopup(`<div class="p-time">${showT(a.t)} · 같은 시간 다른 후보</div><div class="p-name">${esc(a.n)}</div><div class="p-note">${esc(a.m||'')}</div><div class="acts">${acts(a)}</div>`,POP);
+      markers.push(am); bounds.push([a.lat,a.lng]);
+      addCard(a,label,am,true);
+    });
+    const timeEl = card.querySelector('.c-time');
+    const next = list[idx+1];
+    if(s.isHome) timeEl.innerHTML = `${showT(s.t)} <span class="stay">· 출발</span>`;
+    if(next){
+      const g = legInfo(s,next);
+      if(!s.isHome) setRange(timeEl, parseT(s.t), parseT(next.t), g.min);
+      const leg=document.createElement('div'); leg.className='leg';
+      leg.textContent=`${g.icon} 약 ${fmtMin(g.min)}`;
+      sheet.appendChild(leg);
+      if(routeOn) drawLeg(s,next,color,g,leg,idx,gen,undefined,(s.isHome?null:timeEl),parseT(s.t),parseT(next.t));
+    }
+  });
+  if(!keepView && bounds.length) fitTo(bounds, 13);
+}
+function focus(lat,lng,z){
+  const sh=document.getElementById('sheet').offsetHeight, top=document.querySelector('.topbar').offsetHeight;
+  const p=map.project([lat,lng],z).add([0,(sh-top)/2]);
+  map.setView(map.unproject(p,z),z,{animate:true});
+}
+const POP={maxWidth:290,autoPanPaddingTopLeft:L.point(16,190),autoPanPaddingBottomRight:L.point(64,24)};
+function fitTo(bounds,maxZoom){
+  const sh=document.getElementById('sheet').offsetHeight, top=document.querySelector('.topbar').offsetHeight;
+  map.fitBounds(bounds,{paddingTopLeft:[30,top+20],paddingBottomRight:[30,sh+20],maxZoom});
+}
 
-// 다크모드 토글 (우상단)
+// ── 맛집 탭 ──
+function walkMin(d){ return Math.max(1,Math.round(d*1.25/75)); }   // 실제 걷는 길 ≈ 직선 × 1.25, 분당 75m
+function price(p){ return p==null?'':'$'.repeat(p); }
+function gplace(f){ return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(f.n)}&query_place_id=${f.pid}`; }
+function renderFood(keepView){
+  cur = FOOD_TAB; ++renderGen;
+  setTabs(FOOD_TAB); clearMap();
+  document.getElementById('fab-route').style.display='none';
+  document.documentElement.style.setProperty('--day', '#f04452');
+  const items = FOOD.filter(f=>foodCat==='all'||f.c===foodCat)
+    .sort((a,b)=> foodSort==='dist' ? a.d-b.d : (b.g-a.g)||(b.r-a.r));
+  const sheet=document.getElementById('sheetbody');
+  sheet.innerHTML = `<div class="sh-head"><div class="k">숙소 근처 맛집</div><h2>구글 평점 4.0 이상 ${FOOD.length}곳</h2>
+    <div class="sub">숙소에서 걸어서 15분 안쪽만 모았어요. 누르면 지도에서 위치를 보여 줘요.</div></div>
+    <div class="chips">${Object.entries(FOOD_CATS).map(([k,v])=>`<button class="chip${k===foodCat?' on':''}" data-c="${k}">${v.e?v.e+' ':''}${v.t}</button>`).join('')}</div>
+    <div class="sortrow"><span>${items.length}곳</span><button id="sortbtn">${foodSort==='dist'?'가까운 순 ⇅':'평점 높은 순 ⇅'}</button></div>`;
+  sheet.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{ foodCat=b.dataset.c; foodSel=null; renderFood(); });
+  sheet.querySelector('#sortbtn').onclick=()=>{ foodSort=foodSort==='dist'?'rating':'dist'; renderFood(true); };
+  const bounds=[[HOME.lat,HOME.lng]];
+  homeMarker();
+  const rows={};
+  items.forEach(f=>{
+    const cat=FOOD_CATS[f.c];
+    const mk=L.marker([f.lat,f.lng],{zIndexOffset:Math.round(f.g*100),
+      icon:L.divIcon({className:'',iconSize:[0,0],html:`<div class="fpin" style="--fc:${cat.c}"><i>${cat.e}</i><b>${f.g.toFixed(1)}</b></div>`})}).addTo(map);
+    const meta=`<span class="star">★ ${f.g.toFixed(1)}</span> <span>(${f.r.toLocaleString()})</span>${f.p?` · ${price(f.p)}`:''} · 🚶 ${walkMin(f.d)}분`;
+    mk.bindPopup(`<div class="p-time">${cat.e} ${cat.t}</div><div class="p-name">${esc(f.k.split(' · ')[0])}</div><div class="p-meta">${esc(f.n)}</div>
+      <div class="p-meta">${meta}</div><div class="p-note">${esc(f.k.split(' · ').slice(1).join(' · '))}</div>
+      <div class="acts"><a class="act pri" href="${gplace(f)}" target="_blank">구글 지도에서 보기</a><a class="act" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(f.n)}&destination_place_id=${f.pid}&travelmode=walking" target="_blank">🚶 길찾기</a></div>`,POP);
+    mk.on('click',()=>selectFood(f.pid,false));
+    markers.push(mk); bounds.push([f.lat,f.lng]);
+    const row=document.createElement('div');
+    row.className='fcard'+(foodSel===f.pid?' sel':''); row.dataset.pid=f.pid;
+    const [ko,...rest]=f.k.split(' · ');
+    row.innerHTML=`<div class="ficon">${cat.e}</div><div class="f-body"><div class="f-name">${esc(ko)}</div>
+      <div class="f-en">${esc(f.n)}${rest.length?' · '+esc(rest.join(' · ')):''}</div>
+      <div class="f-meta"><span class="star">★ ${f.g.toFixed(1)}</span><span>리뷰 ${f.r.toLocaleString()}</span>${f.p?`<span>${price(f.p)}</span>`:''}<span>🚶 ${walkMin(f.d)}분</span></div></div>
+      <a class="f-go" href="${gplace(f)}" target="_blank" onclick="event.stopPropagation()">지도</a>`;
+    row.onclick=()=>selectFood(f.pid,true);
+    sheet.appendChild(row);
+    rows[f.pid]={row,mk,f};
+  });
+  sheet.insertAdjacentHTML('beforeend',`<p class="src">평점·리뷰 수는 구글 지도 값을 옮겨 둔 것(2026-12-24 수집, Wanderlog 경유)이라 지금과 조금 다를 수 있어요. 영업시간·휴무는 가기 전에 «지도» 버튼으로 확인하세요. 걷는 시간은 직선 거리로 어림했어요.</p>`);
+  window._foodRows=rows;
+  if(!keepView) fitTo(bounds, 16);
+}
+function selectFood(pid,fromList){
+  foodSel=pid;
+  const rows=window._foodRows||{};
+  Object.values(rows).forEach(o=>o.row.classList.toggle('sel',o.f.pid===pid));
+  const o=rows[pid]; if(!o) return;
+  if(fromList){ focus(o.f.lat,o.f.lng,Math.max(map.getZoom(),17)); setTimeout(()=>o.mk.openPopup(),300); }
+  else o.row.scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+
+// ── 탭 만들기 ──
+const tabs=document.getElementById('tabs');
+DAYS.forEach((day,i)=>{
+  const b=document.createElement('button'); b.className='tab';
+  b.innerHTML=`<b>${day.label} ${day.dow}</b><small>${esc(day.name)}</small>`;
+  b.onclick=()=>render(i); tabs.appendChild(b);
+});
+{ const b=document.createElement('button'); b.className='tab food';
+  b.innerHTML=`<b>🍽️ 맛집</b><small>숙소 근처 ${FOOD.length}곳</small>`; b.onclick=()=>render(FOOD_TAB); tabs.appendChild(b); }
+
+// ── 지도 버튼 ──
+function flash(el){ el.classList.add('flash'); clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove('flash'),1200); }
+let meMarker=null, meCircle=null;
+const locBtn=document.getElementById('fab-loc');
+function showMe(lat,lng,acc){
+  if(meMarker) meMarker.setLatLng([lat,lng]);
+  else meMarker=L.marker([lat,lng],{interactive:false,zIndexOffset:2000,icon:L.divIcon({className:'',iconSize:[18,18],iconAnchor:[9,9],html:'<div class="me-dot"></div>'})}).addTo(map);
+  if(meCircle) meCircle.setLatLng([lat,lng]).setRadius(acc);
+  else meCircle=L.circle([lat,lng],{radius:acc,color:'#3182f6',weight:1,opacity:.4,fillColor:'#3182f6',fillOpacity:.1,interactive:false}).addTo(map);
+}
+function locate(fly,manual){
+  if(!navigator.geolocation){ if(manual) alert('이 브라우저는 위치를 지원하지 않아요.'); return; }
+  locBtn.classList.add('busy');
+  navigator.geolocation.getCurrentPosition(
+    p=>{ locBtn.classList.remove('busy'); const c=p.coords; showMe(c.latitude,c.longitude,c.accuracy);
+      if(fly) map.setView([c.latitude,c.longitude],Math.max(map.getZoom(),15),{animate:true}); },
+    ()=>{ locBtn.classList.remove('busy'); if(manual) alert('위치를 가져올 수 없어요. 브라우저 위치 권한을 확인해 주세요.'); },
+    {enableHighAccuracy:true,timeout:10000,maximumAge:5000});
+}
+locBtn.onclick=()=>{ flash(locBtn); locate(true,true); };
+const routeBtn=document.getElementById('fab-route');
+routeBtn.onclick=()=>{ routeOn=!routeOn; routeBtn.classList.toggle('on',routeOn); routeBtn.querySelector('.lbl').textContent=routeOn?'경로 켬':'경로 끔'; flash(routeBtn); render(cur,true); };
+const satBtn=document.getElementById('fab-sat');
+satBtn.onclick=()=>{ satOn=!satOn; satBtn.classList.toggle('on',satOn); satBtn.querySelector('.lbl').textContent=satOn?'위성 사진':'일반 지도'; flash(satBtn); setBase(); };
+
+// 다크모드
 (function(){
   const btn=document.getElementById('theme'), root=document.documentElement;
-  const sync=()=>btn.textContent = root.dataset.theme==='dark'?'☀️':'🌙';
+  const sync=()=>{ btn.textContent = root.dataset.theme==='dark'?'☀️':'🌙';
+    document.querySelector('meta[name=theme-color]').content = root.dataset.theme==='dark'?'#101214':'#f6f7f9'; };
   sync();
-  btn.addEventListener('click',()=>{
-    root.dataset.theme = root.dataset.theme==='dark'?'light':'dark';
-    try{localStorage.setItem('theme',root.dataset.theme)}catch(e){}
-    sync();
-  });
+  btn.onclick=()=>{ root.dataset.theme = root.dataset.theme==='dark'?'light':'dark';
+    try{localStorage.setItem('theme',root.dataset.theme)}catch(e){} sync(); setBase(); };
 })();
 
-// 하단 시트: 핸들 드래그로 펼치기(스냅 3단계)
+// 하단 시트: 핸들 드래그·탭으로 3단계
 (function(){
-  const sheet=document.getElementById('sheet');
-  const grab=document.getElementById('grab');
-  const SNAPS=[0.16,0.46,0.84];
-  let snapIdx=1;
+  const sheet=document.getElementById('sheet'), grab=document.getElementById('grab'), fabs=document.getElementById('fabs');
+  const SNAPS=[0.2,0.48,0.86]; let snapIdx=1;
   const H=()=>window.innerHeight;
-  function setH(px,anim){ sheet.style.transition=anim?'height .25s cubic-bezier(.4,0,.2,1)':'none'; sheet.style.height=px+'px'; }
-  function snapTo(k){ snapIdx=Math.max(0,Math.min(SNAPS.length-1,k)); setH(SNAPS[snapIdx]*H(),true); setTimeout(()=>map.invalidateSize(),260); }
+  const place=()=>{ fabs.style.bottom=(Math.min(sheet.offsetHeight,H()*0.6)+12)+'px'; };
+  function setH(px,anim){ sheet.style.transition=anim?'height .25s cubic-bezier(.4,0,.2,1)':'none'; sheet.style.height=px+'px'; place(); }
+  function snapTo(k){ snapIdx=Math.max(0,Math.min(SNAPS.length-1,k)); setH(SNAPS[snapIdx]*H(),true); setTimeout(()=>{map.invalidateSize();place();},260); }
   snapTo(1);
   window.addEventListener('resize',()=>setH(SNAPS[snapIdx]*H(),false));
   let gY=null,gH=0,moved=0;
-  grab.addEventListener('touchstart',e=>{ gY=e.touches[0].clientY; gH=sheet.offsetHeight; moved=0; sheet.style.transition='none'; },{passive:true});
-  grab.addEventListener('touchmove',e=>{
-    if(gY===null) return;
-    const dy=gY-e.touches[0].clientY; moved=Math.max(moved,Math.abs(dy));
-    const h=Math.max(SNAPS[0]*H()-30, Math.min(SNAPS[SNAPS.length-1]*H()+30, gH+dy));
-    sheet.style.height=h+'px';
-    if(e.cancelable) e.preventDefault();
-  },{passive:false});
-  grab.addEventListener('touchend',()=>{
-    if(gY===null) return;
-    if(moved<8){ snapTo((snapIdx+1)%SNAPS.length); gY=null; return; }   // 탭 = 다음 단계
-    const cur=sheet.offsetHeight/H(); let best=0,bd=9;
-    SNAPS.forEach((v,k)=>{ const d=Math.abs(v-cur); if(d<bd){bd=d;best=k;} });
-    snapTo(best); gY=null;
-  });
+  const start=y=>{ gY=y; gH=sheet.offsetHeight; moved=0; sheet.style.transition='none'; };
+  const move=y=>{ if(gY===null) return; const dy=gY-y; moved=Math.max(moved,Math.abs(dy));
+    sheet.style.height=Math.max(SNAPS[0]*H()-30,Math.min(SNAPS[2]*H()+30,gH+dy))+'px'; place(); };
+  const end=()=>{ if(gY===null) return;
+    if(moved<8){ snapTo((snapIdx+1)%SNAPS.length); gY=null; return; }
+    const c=sheet.offsetHeight/H(); let best=0,bd=9; SNAPS.forEach((v,k)=>{const d=Math.abs(v-c); if(d<bd){bd=d;best=k;}});
+    snapTo(best); gY=null; };
+  grab.addEventListener('touchstart',e=>start(e.touches[0].clientY),{passive:true});
+  grab.addEventListener('touchmove',e=>{ move(e.touches[0].clientY); if(e.cancelable) e.preventDefault(); },{passive:false});
+  grab.addEventListener('touchend',end);
+  grab.addEventListener('mousedown',e=>{ start(e.clientY);
+    const mm=ev=>move(ev.clientY), mu=()=>{ end(); removeEventListener('mousemove',mm); removeEventListener('mouseup',mu); };
+    addEventListener('mousemove',mm); addEventListener('mouseup',mu); });
 })();
+
+render(cur);
+locate(false,false);
 </script>
 </body>
 </html>

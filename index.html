@@ -2,271 +2,329 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>어머니와 하와이 여행 (확정): 1/29~2/2 오아후 3박</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#f6f7f9">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 :root{
-  color-scheme: light dark;
-  --bg: light-dark(#f3f8f8, #0d1719);
-  --card: light-dark(#ffffff, #142326);
-  --ink: light-dark(#14282b, #e3eeef);
-  --muted: light-dark(#4f6a6e, #9fb7ba);
-  --line: light-dark(#d6e5e6, #26393c);
-  --sea: light-dark(#0f6d74, #5cc3c9);
-  --sea-soft: light-dark(#e1f1f1, #17363a);
-  --coral: light-dark(#c4513a, #f08a72);
-  --coral-soft: light-dark(#fbe9e4, #3a211c);
-  --good: light-dark(#2f7a3f, #7fcf8c);
-  --warn: light-dark(#9a6a00, #e8bf5a);
+  --bg:#f6f7f9; --card:#fff; --soft:#f2f4f6; --ink:#191f28; --ink2:#4e5968; --ink3:#8b95a1; --line:#e5e8eb;
+  --sea:#0e7490; --sea-soft:#e0f2f5; --coral:#f04452; --coral-soft:#ffeeee; --good:#0f9d58; --good-soft:#e6f6ee; --warn:#c77700; --warn-soft:#fff4e0;
+  --shadow:0 1px 3px rgba(0,27,55,.06),0 4px 16px rgba(0,27,55,.05);
 }
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR",system-ui,sans-serif;font-size:16px;line-height:1.65}
-.wrap{max-width:980px;margin:0 auto;padding:24px 18px 64px}
-header.top{padding:28px 0 8px}
-header.top h1{font-size:28px;line-height:1.3;margin:0 0 8px}
-header.top p{margin:4px 0;color:var(--muted)}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
-.chip{background:var(--sea-soft);color:var(--sea);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:500}
-section{margin:34px 0}
-h2{font-size:24px;margin:0 0 6px;display:flex;align-items:center;gap:10px}
-h2 svg{flex:none}
-h3{font-size:18px;margin:28px 0 10px;color:var(--sea)}
-.sub{color:var(--muted);margin:0 0 14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
-.card h4{margin:0 0 6px}
-.card p{margin:0}
-.reco{background:var(--coral-soft);border:1px solid color-mix(in srgb,var(--coral) 35%,transparent);border-radius:14px;padding:18px 20px;margin:18px 0}
-.reco b.lead{color:var(--coral);display:block;font-size:14px;margin-bottom:4px}
-.reco p{margin:4px 0}
-.note{background:var(--sea-soft);border-radius:12px;padding:12px 16px;margin:12px 0;font-size:15px}
-.note p{margin:3px 0}
-table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:15px}
-th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
-thead th{background:var(--sea-soft);color:var(--sea);font-weight:700}
-tbody th{font-weight:500;color:var(--muted);width:150px}
-tr:last-child td,tr:last-child th{border-bottom:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --bg:#101214; --card:#1b1e22; --soft:#24282d; --ink:#f2f4f6; --ink2:#b0b8c1; --ink3:#7c8590; --line:#2c3137;
+  --sea:#4cc3d4; --sea-soft:#16343a; --coral:#ff6b76; --coral-soft:#3a1d20; --good:#4cd38a; --good-soft:#173326; --warn:#f2b84b; --warn-soft:#3a2d14; --shadow:none}}
+:root[data-theme=dark]{
+  --bg:#101214; --card:#1b1e22; --soft:#24282d; --ink:#f2f4f6; --ink2:#b0b8c1; --ink3:#7c8590; --line:#2c3137;
+  --sea:#4cc3d4; --sea-soft:#16343a; --coral:#ff6b76; --coral-soft:#3a1d20; --good:#4cd38a; --good-soft:#173326; --warn:#f2b84b; --warn-soft:#3a2d14; --shadow:none}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:64px}
+body{background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  font-size:16px;line-height:1.65;letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
+a{color:var(--sea);text-decoration:none;font-weight:600}
+.wrap{max-width:680px;margin:0 auto;padding:0 16px calc(env(safe-area-inset-bottom) + 40px)}
 
-/* 탭 */
-.tabs{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:8px;padding:12px 0;border-bottom:1px solid var(--line);margin:34px 0 0}
-.tabs a{flex:1;text-align:center;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 8px;font-weight:700;font-size:17px}
-.tabs a:hover{border-color:var(--sea);color:var(--sea)}
-.tabs a[aria-selected=true]{background:var(--sea);border-color:var(--sea);color:var(--card)}
-.panel{padding-top:22px}
-.sched{display:flex;gap:8px;margin:12px 0 4px}
-.sched button{flex:1;font:inherit;font-weight:700;font-size:15px;color:var(--sea);background:var(--sea-soft);border:1px solid var(--line);border-radius:999px;padding:8px 10px;cursor:pointer}
-.sched button[aria-selected=true]{background:var(--coral);border-color:var(--coral);color:var(--card)}
-.js .sv{display:none}
-.js[data-s=jan] .sv-jan,.js[data-s=feb] .sv-feb{display:block}
-.sv{border-left:3px solid var(--line);padding-left:14px;margin-top:8px}
-@media (max-width:680px){.sv{padding-left:10px}}
-.js .panel{display:none}
-.js .panel.on{display:block}
+/* 머리 */
+.hero{margin:16px 0 0;border-radius:24px;padding:24px 22px 22px;color:#fff;position:relative;overflow:hidden;
+  background:linear-gradient(140deg,#0b5f74 0%,#0e7490 45%,#f0715a 120%)}
+.hero::after{content:"🌺";position:absolute;right:-28px;top:-34px;font-size:110px;opacity:.13;transform:rotate(18deg);pointer-events:none}
+.dday{display:inline-block;background:rgba(255,255,255,.2);border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700}
+.hero h1{font-size:26px;font-weight:800;line-height:1.3;margin:10px 0 6px;letter-spacing:-.02em}
+.hero p{font-size:15px;opacity:.92}
+.qa{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
+.qa a{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.16);color:#fff;border-radius:14px;padding:12px 14px;font-size:15px;font-weight:700}
+.qa a.main{grid-column:1/-1;background:#fff;color:#0b5f74;justify-content:center;font-size:16px}
+.qa a:active{opacity:.8}
 
-/* 번호 카드: 번호 칸과 본문 칸을 나눔 */
-.opts{display:grid;gap:12px}
-.opt{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;gap:14px;align-items:flex-start}
-.opt.pick{border-color:var(--sea);box-shadow:0 0 0 1px var(--sea)}
-.num{flex:none;width:38px;height:38px;border-radius:10px;background:var(--sea);color:var(--card);display:grid;place-items:center;font-weight:700;font-size:18px}
-.num.a{background:var(--coral)}
-.body{flex:1;min-width:0}
-.opt h4{margin:0 0 2px;font-size:17px}
-.opt .price{font-weight:700;color:var(--coral)}
-.opt p{margin:2px 0;font-size:15px}
-.opt .meta{color:var(--muted);font-size:14px}
-.opt .meta a{color:var(--sea)}
-.tag{display:inline-block;font-size:13px;font-weight:700;border-radius:6px;padding:1px 8px;margin-left:6px;vertical-align:2px}
-.tag.best{background:var(--sea);color:var(--card)}
-.tag.note{background:var(--coral-soft);color:var(--coral)}
-.stay{display:grid;grid-template-columns:220px 1fr;gap:16px}
-.stay figure{margin:0}
-.stay img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block;background:var(--sea-soft)}
-.stay figcaption{font-size:12px;color:var(--muted);margin-top:3px}
-.room{display:inline-block;background:var(--sea-soft);color:var(--sea);border-radius:6px;padding:1px 8px;font-size:14px;font-weight:500;margin:2px 0 4px}
+/* 목차 */
+.toc{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  margin:0 -16px;padding:10px 16px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.toc::-webkit-scrollbar{display:none}
+.toc a{flex:0 0 auto;background:var(--card);border:1px solid var(--line);color:var(--ink2);border-radius:999px;padding:6px 13px;font-size:14px;font-weight:600}
 
-/* 지도 */
-.map{width:100%;height:auto;display:block}
-.mbg{fill:var(--sea-soft);stroke:var(--line)}
-.mroute{stroke:var(--muted);stroke-width:1.5;stroke-dasharray:5 5}
-.mrt{fill:var(--muted);font-size:13px}
-.mlead{stroke:var(--muted);stroke-width:1}
-.mdot{fill:var(--muted)}
-.pin-stay{fill:var(--coral);stroke:var(--card);stroke-width:2}
-.pin-air{fill:var(--sea);stroke:var(--card);stroke-width:2}
-.pin-sight{fill:var(--good);stroke:var(--card);stroke-width:2}
-.pnum{fill:var(--card);font-size:14px;font-weight:700}
-.mlbl{fill:var(--ink);font-size:14px;font-weight:500;paint-order:stroke;stroke:var(--sea-soft);stroke-width:4px;stroke-linejoin:round}
-.mscale line{stroke:var(--ink);stroke-width:1.5}
-.mscale text,.mnorth,.mnote{fill:var(--muted);font-size:12px}
-.maps{display:grid;gap:10px}
-.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13.5px;color:var(--muted);margin:6px 2px 0}
-.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+/* 섹션 */
+section{margin-top:22px}
+h2{font-size:20px;font-weight:800;letter-spacing:-.02em;margin:0 4px 10px;display:flex;align-items:center;gap:8px}
+h2 .tag{font-size:12px;font-weight:700;border-radius:6px;padding:2px 7px;background:var(--good-soft);color:var(--good)}
+.card{background:var(--card);border-radius:20px;padding:18px;box-shadow:var(--shadow)}
+.card + .card{margin-top:10px}
+.card h3{font-size:17px;font-weight:700;line-height:1.4}
+.muted{color:var(--ink2)}
+.small{font-size:14px}
+.note{font-size:13.5px;color:var(--ink3);margin:8px 4px 0;line-height:1.55}
 
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-ul.plain{margin:6px 0;padding-left:20px}
-ul.plain li{margin:3px 0}
-.days{display:grid;gap:8px}
-.day{display:grid;grid-template-columns:96px 1fr;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-.day b{color:var(--sea)}
-.day p{margin:0;font-size:15px}
-.pc{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.pc .plus h4{color:var(--good)} .pc .minus h4{color:var(--coral)}
-.rate{background:var(--sea-soft);border-radius:10px;padding:8px 12px;color:var(--ink)!important;font-size:15px}
-.mapfig{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px}
-.mapfig img{width:100%;height:auto;display:block;border-radius:8px}
-.mapfig figcaption{font-size:12.5px;color:var(--muted);margin-top:4px}
-.pinkey{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;margin:6px 2px 0}
-.pinkey b{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;border-radius:50%;color:#fff;font-size:12px;margin-right:4px}
-.pk-h{background:#c4513a}.pk-b{background:#8c2e60}.pk-a{background:#0f6d74}.pk-s{background:#2f7a3f}
-.src{color:var(--muted);font-size:13.5px;margin-top:10px}
-.region-head{border-top:3px solid var(--sea);padding-top:22px}
-footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:16px;margin-top:40px}
-@media (max-width:680px){
-  header.top h1{font-size:23px}
-  .grid2,.pc{grid-template-columns:1fr}
-  .stay{grid-template-columns:1fr}
-  .day{grid-template-columns:1fr;gap:2px}
-  .opt{padding:14px;gap:12px}
-  .num{width:32px;height:32px;font-size:16px}
-  .tabs a{font-size:15px;padding:9px 4px}
-  table.stack thead{display:none}
-  table.stack,table.stack tbody,table.stack tr,table.stack td,table.stack th{display:block;width:100%}
-  table.stack tr{border-bottom:1px solid var(--line);padding:8px 0}
-  table.stack tbody th{width:auto;color:var(--sea);font-weight:700;border:none;padding:6px 12px 2px}
-  table.stack td{border:none;padding:3px 12px 3px 12px}
-  table.stack td::before{content:attr(data-l);display:inline-block;min-width:74px;color:var(--muted);font-size:14px}
-}
+/* 요약 4칸 */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:var(--card);border-radius:18px;padding:14px 15px;box-shadow:var(--shadow)}
+.tile .k{font-size:13px;color:var(--ink3);font-weight:600}
+.tile .v{font-size:16px;font-weight:700;margin-top:4px;line-height:1.4}
+.tile .s{font-size:13.5px;color:var(--ink2);margin-top:3px;line-height:1.45}
 
-.tl{display:grid;gap:8px}
-.tl .day{grid-template-columns:78px 1fr}
-.tl .day b{font-size:16px}
-.tl .day h4{margin:0 0 2px;font-size:16px}
-.tl .day .meta{color:var(--muted);font-size:14px;margin-top:2px}
-.tl .day .meta a{color:var(--sea)}
-.tl .rest{background:var(--sea-soft)}
-.check li{margin:4px 0}
-.done{color:var(--good);font-weight:700}
-.todo{color:var(--warn);font-weight:700}
-.back{display:inline-block;margin-top:6px;color:var(--sea)}
-@media (max-width:680px){.tl .day{grid-template-columns:1fr}}
-  .links{margin:10px 0 4px;display:flex;flex-wrap:wrap;gap:8px}
-  .lbtn{display:inline-block;padding:9px 14px;border-radius:10px;background:#0b7285;color:#fff !important;font-weight:700;font-size:14px;text-decoration:none}
-  .lbtn2{background:#efe9dd;color:#3a3226 !important}
+/* 항공 */
+.flight .head{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--ink2);font-weight:600}
+.flight .no{background:var(--sea-soft);color:var(--sea);border-radius:8px;padding:2px 8px;font-weight:800}
+.route{display:flex;align-items:center;gap:10px;margin:14px 0 4px}
+.route .pt{flex:0 0 auto}
+.route .code{font-size:24px;font-weight:800;letter-spacing:.02em}
+.route .tm{font-size:15px;font-weight:700}
+.route .dt{font-size:13px;color:var(--ink3)}
+.route .line{flex:1;text-align:center;font-size:12.5px;color:var(--ink3);position:relative}
+.route .line::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px dashed var(--line)}
+.route .line span{position:relative;background:var(--card);padding:0 6px}
+.route .pt.r{text-align:right}
+.kv{display:grid;grid-template-columns:64px 1fr;gap:6px 10px;margin-top:12px;font-size:15px}
+.kv dt{color:var(--ink3);font-weight:600}
+.kv dd{color:var(--ink)}
+.pill{display:inline-block;font-size:12.5px;font-weight:700;border-radius:6px;padding:1px 7px;vertical-align:1px}
+.pill.ok{background:var(--good-soft);color:var(--good)}
+.pill.todo{background:var(--warn-soft);color:var(--warn)}
+.pill.hot{background:var(--coral-soft);color:var(--coral)}
+
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.btn{display:inline-flex;align-items:center;gap:6px;border-radius:12px;padding:11px 15px;font-size:15px;font-weight:700;background:var(--soft);color:var(--ink)}
+.btn.pri{background:var(--sea);color:#fff}
+[data-theme=dark] .btn.pri{color:#06262c}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .btn.pri{color:#06262c}}
+.box{background:var(--soft);border-radius:14px;padding:14px 15px;margin-top:12px;font-size:15px}
+.box > b{display:block;margin-bottom:4px}
+ul.dots{list-style:none}
+ul.dots li{position:relative;padding-left:14px;margin-top:6px}
+ul.dots li::before{content:"";position:absolute;left:2px;top:.72em;width:5px;height:5px;border-radius:50%;background:var(--ink3)}
+
+/* 일정 */
+.day .dh{display:flex;align-items:baseline;gap:10px;margin-bottom:10px}
+.day .date{font-size:13px;font-weight:800;color:#fff;background:var(--dc,#0e7490);border-radius:8px;padding:3px 9px}
+.day .dn{font-size:17px;font-weight:800}
+.tl{list-style:none;position:relative}
+.tl li{display:grid;grid-template-columns:52px 1fr;gap:10px;padding:7px 0;position:relative}
+.tl li + li{border-top:1px solid var(--line)}
+.tl .t{font-size:14px;font-weight:700;color:var(--dc,#0e7490);font-variant-numeric:tabular-nums;padding-top:1px}
+.tl .w{font-size:15.5px;line-height:1.55}
+.tl .w small{display:block;font-size:13.5px;color:var(--ink2);margin-top:1px;font-weight:400}
+.tl li.key .w{font-weight:700}
+.day .tip{font-size:13.5px;color:var(--ink2);background:var(--soft);border-radius:12px;padding:10px 12px;margin-top:10px}
+.day .maplink{display:inline-block;margin-top:10px;font-size:14px}
+
+/* 체크리스트 */
+.check{list-style:none}
+.check li{display:flex;gap:12px;align-items:flex-start;padding:12px 0}
+.check li + li{border-top:1px solid var(--line)}
+.check .bx{flex:0 0 22px;height:22px;border-radius:7px;border:2px solid var(--line);margin-top:2px}
+.check li.done .bx{background:var(--good);border-color:var(--good);position:relative}
+.check li.done .bx::after{content:"✓";color:#fff;font-size:14px;font-weight:800;position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.check li.done .tx{color:var(--ink3);text-decoration:line-through}
+.must{display:flex;gap:12px;align-items:center;padding:10px 0}
+.must + .must{border-top:1px solid var(--line)}
+.must .e{flex:0 0 44px;height:44px;border-radius:14px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:22px}
+.must .x{flex:1}
+.must .x b{display:block;font-size:16px}
+.must .x span{font-size:14px;color:var(--ink2)}
+footer{margin-top:28px;font-size:13.5px;color:var(--ink3);text-align:center;line-height:1.6}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header class="top">
-  <h1>어머니와 하와이 여행 (확정)</h1>
-  <p>2027년 1/29(금) 밤 출발 → 2/2(화) 인천 도착 · 오아후(호놀룰루) 현지 3박</p>
-  <p>확정한 항공·숙소·렌터카와 첫날 코스를 정리했어요. 나머지 코스는 정해지는 대로 채워요.</p>
-  <p style="margin:12px 0 0"><a href="map.html" style="display:inline-block;background:var(--sea);color:var(--card);text-decoration:none;font-weight:700;border-radius:12px;padding:10px 16px">🗺️ 지도로 코스 보기</a></p>
-  <div class="chips"><span class="chip">대한항공 비즈니스 직항</span><span class="chip">와이키키 비치 타워</span><span class="chip">허츠 소형 SUV</span><span class="chip">하와이는 한국보다 19시간 늦어요</span></div>
+
+<header class="hero">
+  <span class="dday" id="dday">2027년 1월 29일 출발</span>
+  <h1>어머니와 하와이 여행</h1>
+  <p>1/29(금) 밤 인천 출발 → 2/2(화) 인천 도착<br>오아후(호놀룰루) 현지 3박 · 대한항공 비즈니스</p>
+  <div class="qa">
+    <a class="main" href="map.html">🗺️ 지도로 코스 보기</a>
+    <a href="map.html#food">🍽️ 숙소 근처 맛집</a>
+    <a href="https://www.airbnb.co.kr/rooms/1770444278221813297">🏠 숙소 페이지</a>
+    <a href="https://www.hertz.co.kr/kr/ko/reservation/manage/summary?IATA=00252173&amp;age=25&amp;confirmationNumber=L806E228223&amp;ddate=2027-02-01T09%3A00%3A00&amp;did=HNLT11&amp;pdate=2027-01-29T10%3A00%3A00&amp;pid=HNLT11&amp;rateQuoteIds=,AKLED%7CER5IQYX6CC96117-41%7C1&amp;sippCode=CFAR&amp;travelType=LEISURE">🚗 렌터카 예약</a>
+    <a href="#todo">✅ 출발 전 할 일</a>
+  </div>
 </header>
 
-<section>
+<nav class="toc">
+  <a href="#sum">한눈에</a><a href="#air">항공</a><a href="#stay">숙소</a><a href="#car">렌터카</a><a href="#plan">일정</a><a href="#must">꼭 갈 곳</a><a href="#todo">할 일</a>
+</nav>
+
+<section id="sum">
   <h2>한눈에 보기</h2>
-  <table class="stack">
-    <tbody>
-      <tr><th>항공 <span class="done">예약 완료</span></th><td data-l="가는 편">KE053 · 1/29(금) 인천 20:50 → 호놀룰루 09:40 (같은 날 아침 도착, 7시간 50분)<br>KE054 · 2/1(월) 호놀룰루 11:40 → 2/2(화) 인천 17:35 (10시간 55분)</td></tr>
-      <tr><th>숙소 <span class="done">예약 완료</span></th><td data-l="숙소">와이키키 비치 타워 에어비앤비 · 1/29(금)~2/1(월) 3박 · 성인 2명 · <b>체크인 16:00</b> · <a href="https://www.airbnb.co.kr/rooms/1770444278221813297">숙소 페이지</a></td></tr>
-      <tr><th>렌터카 <span class="done">예약 완료</span></th><td data-l="렌터카">허츠 · 호놀룰루 공항에서 받고 공항 반납 · 1/29(금) 10:00 → 2/1(월) 09:00 (3일) · 소형 SUV(쉐보레 트랙스급) · 보험 3종 포함 $316.59 (약 43만 원) · <a href="https://www.hertz.co.kr/kr/ko/reservation/manage">예약 조회</a></td></tr>
-      <tr><th>날씨</th><td data-l="날씨">낮 약 26~27°C, 아침저녁 약 19°C. 비가 와도 대개 짧게 지나가요. 얇은 겉옷 하나 챙기세요.</td></tr>
-    </tbody>
-  </table>
-  <p class="src">원화는 $1 = ₩1,350 (하나은행 매매기준율, 2026-12-16(수) 기준)으로 계산했어요. 예약번호는 이 페이지에 적지 않았어요(누구나 볼 수 있는 페이지라서).</p>
-</section>
-
-<section>
-  <h2>항공 (대한항공 비즈니스)</h2>
-  <div class="opts">
-    <div class="opt pick"><div class="num">가</div><div class="body">
-      <h4>KE053 · 1/29(금) 인천 20:50 → 호놀룰루 09:40</h4>
-      <p>787-10, 프레스티지 스위트 2.0(1인 독립 좌석, 모든 좌석 통로 직접 연결). 미닫이 문이 달려 있지만 <b>비행 중에는 열어 둬야 해요</b>(2026년 11월 기준 항공 당국 승인 대기). 인천은 <b>2터미널</b>이고 대한항공 라운지를 쓸 수 있어요. 기내에서 최대한 주무시면 첫날이 편해요.</p>
-    </div></div>
-    <div class="opt pick"><div class="num">나</div><div class="body">
-      <h4>KE054 · 2/1(월) 호놀룰루 11:40 → 2/2(화) 인천 17:35</h4>
-      <p>787-10, 프레스티지 스위트 2.0(가는 편과 같은 좌석 · 문은 비행 중 열어 둠). 비행 중에 날짜가 하루 넘어가요. 그날 아침 8시쯤 숙소에서 출발해 9시에 공항에서 렌터카를 반납해요.</p>
-    </div></div>
+  <div class="grid">
+    <div class="tile"><div class="k">✈️ 항공 <span class="pill ok">완료</span></div><div class="v">KE053 · KE054</div><div class="s">비즈니스 직항<br>가는 편 7시간 50분</div></div>
+    <div class="tile"><div class="k">🏠 숙소 <span class="pill ok">완료</span></div><div class="v">와이키키 비치 타워</div><div class="s">3박 · 체크인 16:00</div></div>
+    <div class="tile"><div class="k">🚗 렌터카 <span class="pill ok">완료</span></div><div class="v">허츠 소형 SUV</div><div class="s">보험 3종 포함 $316.59<br>(약 43만 원)</div></div>
+    <div class="tile"><div class="k">🌤️ 날씨</div><div class="v">낮 26~27°C</div><div class="s">아침저녁 19°C · 얇은 겉옷</div></div>
   </div>
-  <p class="src">기종·좌석은 운항표 기준이라 당일 바뀔 수 있어요.</p>
+  <p class="note">하와이는 한국보다 19시간 늦어요. 원화는 $1 = ₩1,350(하나은행 매매기준율, 2026-12-16 기준)으로 계산했어요.</p>
 </section>
 
-<section>
-  <h2>숙소: 와이키키 비치 타워 (에어비앤비)</h2>
-  <div class="opt pick"><div class="body">
-    <h4>와이키키 비치 타워 · 2470 Kalakaua Ave</h4>
-    <p>1/29(금) 16:00 체크인 → 2/1(월) 체크아웃 · 3박 · 성인 2명. 쿠히오 비치 바로 앞이라 해변 산책이 쉬워요.</p>
-    <p class="links"><a class="lbtn" href="https://www.airbnb.co.kr/rooms/1770444278221813297">🏠 에어비앤비 숙소 페이지</a></p>
-    <p class="meta"><a href="https://www.google.com/maps/search/?api=1&query=Aston+Waikiki+Beach+Tower+2470+Kalakaua+Ave+Honolulu">Google 지도</a></p>
-  </div></div>
-  <div class="note">
-    <p><b>호스트에게 미리 물어볼 것</b></p>
-    <ul class="plain">
-      <li><b>주차:</b> 건물은 발레 주차예요. 호텔 객실은 한 세대에 차 한 대가 무료지만, 에어비앤비 개인 객실은 호스트마다 달라요. 무료인지, 주차권을 어떻게 받는지 확인하세요.</li>
-      <li><b>짐 보관·이른 체크인:</b> 16시 전에 짐만 맡길 수 있으면 첫날이 훨씬 편해요.</li>
-      <li><b>체크아웃 시각:</b> 2/1(월) 아침 8시에 출발하니 문제는 없지만, 열쇠 반납 방법을 확인하세요.</li>
+<section id="air">
+  <h2>항공 <span class="tag">예약 완료</span></h2>
+  <div class="card flight">
+    <div class="head"><span><span class="no">KE053</span>&nbsp; 가는 편</span><span>1/29(금)</span></div>
+    <div class="route">
+      <div class="pt"><div class="code">ICN</div><div class="tm">20:50</div><div class="dt">인천 2터미널</div></div>
+      <div class="line"><span>7시간 50분</span></div>
+      <div class="pt r"><div class="code">HNL</div><div class="tm">09:40</div><div class="dt">같은 날 아침</div></div>
+    </div>
+    <dl class="kv">
+      <dt>좌석</dt><dd>창가 1 · 통로 1 지정 완료 <span class="pill ok">완료</span></dd>
+      <dt>기종</dt><dd>787-10 프레스티지 스위트 2.0 (1인 독립 좌석, 모든 좌석이 통로와 바로 연결)</dd>
+      <dt>라운지</dt><dd>인천 2터미널 대한항공 라운지</dd>
+    </dl>
+    <div class="box small">좌석에 미닫이 문이 있지만 <strong>비행 중에는 열어 둬야 해요</strong>(2026년 11월 기준 항공 당국 승인 대기). 기내에서 최대한 주무시면 첫날이 편해요.</div>
+  </div>
+  <div class="card flight">
+    <div class="head"><span><span class="no">KE054</span>&nbsp; 오는 편</span><span>2/1(월)</span></div>
+    <div class="route">
+      <div class="pt"><div class="code">HNL</div><div class="tm">11:40</div><div class="dt">호놀룰루</div></div>
+      <div class="line"><span>10시간 55분</span></div>
+      <div class="pt r"><div class="code">ICN</div><div class="tm">17:35</div><div class="dt">2/2(화)</div></div>
+    </div>
+    <dl class="kv">
+      <dt>좌석</dt><dd>어머니 <b>11H</b> <span class="pill ok">완료</span><br>내 좌석 <span class="pill todo">잡기 전</span> 취소 좌석을 노리거나 출발 24시간 전에 열릴 때 잡기</dd>
+      <dt>알림</dt><dd>하와이 1/31(일) 10:40 (한국 2/1 05:40)에 폰 알림이 와요</dd>
+      <dt>그날</dt><dd>08:00 숙소 출발 → 09:00 공항에서 렌터카 반납</dd>
+    </dl>
+  </div>
+  <p class="note">기종·좌석은 운항표 기준이라 당일 바뀔 수 있어요.</p>
+</section>
+
+<section id="stay">
+  <h2>숙소 <span class="tag">예약 완료</span></h2>
+  <div class="card">
+    <h3>와이키키 비치 타워 (에어비앤비)</h3>
+    <p class="muted small">2470 Kalakaua Ave · 쿠히오 비치 바로 앞</p>
+    <dl class="kv">
+      <dt>날짜</dt><dd>1/29(금) → 2/1(월) · 3박</dd>
+      <dt>체크인</dt><dd><b>16:00</b></dd>
+      <dt>인원</dt><dd>성인 2명</dd>
+    </dl>
+    <div class="btns">
+      <a class="btn pri" href="https://www.airbnb.co.kr/rooms/1770444278221813297">🏠 에어비앤비 숙소 페이지</a>
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Aston+Waikiki+Beach+Tower+2470+Kalakaua+Ave+Honolulu">📍 구글 지도</a>
+    </div>
+    <div class="box">
+      <b>호스트에게 미리 물어볼 것</b>
+      <ul class="dots">
+        <li><b>주차</b> — 건물은 발레 주차예요. 호텔 객실은 한 대 무료지만 에어비앤비 개인 객실은 호스트마다 달라요. 무료인지, 주차권은 어떻게 받는지.</li>
+        <li><b>짐 보관·이른 체크인</b> — 16시 전에 짐만 맡길 수 있으면 첫날이 훨씬 편해요.</li>
+        <li><b>체크아웃</b> — 2/1(월) 아침 8시에 나가니 열쇠 반납 방법만 확인.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="car">
+  <h2>렌터카 <span class="tag">예약 완료</span></h2>
+  <div class="card">
+    <h3>허츠 · 호놀룰루 공항 지점</h3>
+    <dl class="kv">
+      <dt>받기</dt><dd>1/29(금) 10:00</dd>
+      <dt>반납</dt><dd>2/1(월) 09:00 · 같은 공항 지점</dd>
+      <dt>차</dt><dd>소형 SUV (쉐보레 트랙스급) · 주행거리 무제한</dd>
+      <dt>보험</dt><dd>자차 면책(LDW) · 대인·대물 추가 책임(LIS, 한도 $30만) · 탑승자 상해·휴대품(PAI/PEC)</dd>
+      <dt>금액</dt><dd><b>$316.59</b> (약 43만 원)</dd>
+      <dt>챙길 것</dt><dd>한국 면허증 + 국제운전면허증 + 여권 + 운전자 본인 신용카드</dd>
+    </dl>
+    <div class="btns">
+      <a class="btn pri" href="https://www.hertz.co.kr/kr/ko/reservation/manage/summary?IATA=00252173&amp;age=25&amp;confirmationNumber=L806E228223&amp;ddate=2027-02-01T09%3A00%3A00&amp;did=HNLT11&amp;pdate=2027-01-29T10%3A00%3A00&amp;pid=HNLT11&amp;rateQuoteIds=,AKLED%7CER5IQYX6CC96117-41%7C1&amp;sippCode=CFAR&amp;travelType=LEISURE">🚗 허츠 예약 보기·변경</a>
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Hertz+Honolulu+Airport+HNL">📍 공항 지점 지도</a>
+    </div>
+    <div class="box small">입국 심사와 짐 찾기에 1시간쯤 걸려서 실제로 차를 받는 건 11시 전후예요. 예약에 도착 항공편(KE053)을 넣어 두면 늦어도 차를 잡아 둬요. 큰 캐리어 2개는 대개 들어가고, 빠듯하면 뒷좌석에 실어요. 연료를 채워 반납해야 하는지는 예약 조건에서 확인하세요.</div>
+  </div>
+</section>
+
+<section id="plan">
+  <h2>일정</h2>
+
+  <div class="card day" style="--dc:#be185d">
+    <div class="dh"><span class="date">1/29 금</span><span class="dn">도착 · 서쪽 해안 🌊</span></div>
+    <ul class="tl">
+      <li><span class="t">09:40</span><span class="w">호놀룰루 도착</span></li>
+      <li><span class="t">10:30</span><span class="w">허츠에서 차 받기</span></li>
+      <li><span class="t">11:00</span><span class="w">코올리나 라군 산책<small>평평한 산책로라 걷기 편해요</small></span></li>
+      <li class="key"><span class="t">11:45</span><span class="w">점심 · <a href="https://www.opentable.com/monkeypod-kitchen-ko-olina">몽키팟 키친</a></span></li>
+      <li><span class="t">13:00</span><span class="w">마카하 해변까지 해안 드라이브<small>14:15에는 꼭 돌아서기</small></span></li>
+      <li><span class="t">15:15</span><span class="w">장보기 · 푸드랜드 팜스 알라모아나<small>물·간식·맥주·포케·무스비 (맥주는 여권 필요)</small></span></li>
+      <li class="key"><span class="t">15:45</span><span class="w">숙소 도착 · 16:00 체크인</span></li>
+      <li><span class="t">17:45</span><span class="w">쿠히오 비치 해넘이<small>해 지는 시각 약 18:20</small></span></li>
+      <li class="key"><span class="t">18:30</span><span class="w">저녁 포장 (둘 중 하나)<small><a href="https://toast.app/r/thai-tacos-waikiki-208a-kapuni-street/order">타이 타코스 @와이키키</a> 걸어서 5분 · <a href="https://maps.app.goo.gl/aNsB2ggoe1ZjbpW48">다 크리스피 칙피</a> 걸어서 3분 → 방에서 맥주와 편하게</small></span></li>
+    </ul>
+    <div class="tip">짐은 트렁크에 넣어 안 보이게 하세요. 서쪽 해안 공원은 차량털이가 잦아 차가 보이는 곳에만 잠깐 세워요.</div>
+    <a class="maplink" href="map.html">🗺️ 지도에서 보기 ›</a>
+  </div>
+
+  <div class="card day" style="--dc:#0e7490">
+    <div class="dh"><span class="date">1/30 토</span><span class="dn">동쪽·북쪽 해안 한 바퀴 🦐</span></div>
+    <ul class="tl">
+      <li class="key"><span class="t">07:30</span><span class="w">아침 · 치즈버거 인 파라다이스<small>걸어서 2분 · 해변 맞은편</small></span></li>
+      <li><span class="t">09:00</span><span class="w">숙소에서 차로 출발</span></li>
+      <li><span class="t">09:20</span><span class="w">누우아누 팔리 전망대<small>바람이 세요 · 겉옷</small></span></li>
+      <li class="key"><span class="t">10:00</span><span class="w">카일루아 비치</span></li>
+      <li><span class="t">11:45</span><span class="w">쿠알로아 공원 (모자섬 전망)</span></li>
+      <li class="key"><span class="t">12:30</span><span class="w">새우 트럭 점심<small>카후쿠 · 지오반니 또는 후미스 · 물티슈 챙기기</small></span></li>
+      <li><span class="t">14:10</span><span class="w">할레이바 마을 셰이브아이스</span></li>
+      <li><span class="t">16:00</span><span class="w">숙소에서 쉬기</span></li>
+      <li class="key"><span class="t">17:00</span><span class="w">저녁 · <a href="https://locations.thecheesecakefactory.com/hi/honolulu-68.html">치즈케이크 팩토리</a><small>걸어서 12분 · 예약 없이 대기</small></span></li>
+      <li><span class="t">18:20</span><span class="w">해변길로 걸어오며 해넘이</span></li>
+    </ul>
+    <div class="tip">운전은 하루 약 3시간이에요. 영업시간은 출발 전에 다시 확인하세요.</div>
+    <a class="maplink" href="map.html">🗺️ 지도에서 보기 ›</a>
+  </div>
+
+  <div class="card day" style="--dc:#7c3aed">
+    <div class="dh"><span class="date">1/31 일</span><span class="dn">아침 확정 · 나머지 미정</span></div>
+    <ul class="tl">
+      <li class="key"><span class="t">08:00</span><span class="w">아침 · <a href="https://www.opentable.com/r/goofy-cafe-and-dine-waikiki-beach-honolulu">구피 카페 &amp; 다인</a><small>걸어서 4분 · 예약 권장</small></span></li>
+      <li><span class="t">10:40</span><span class="w">오는 편 좌석 잡기 알림</span></li>
+      <li><span class="t">—</span><span class="w">나머지 코스는 정하는 대로 채워요<small>렌터카 쓸 수 있어요</small></span></li>
+    </ul>
+  </div>
+
+  <div class="card day" style="--dc:#475569">
+    <div class="dh"><span class="date">2/1 월</span><span class="dn">귀국 ✈️</span></div>
+    <ul class="tl">
+      <li><span class="t">08:00</span><span class="w">숙소 출발</span></li>
+      <li class="key"><span class="t">09:00</span><span class="w">공항에서 렌터카 반납</span></li>
+      <li class="key"><span class="t">11:40</span><span class="w">KE054 출발<small>2/2(화) 17:35 인천 도착</small></span></li>
     </ul>
   </div>
 </section>
 
-<section>
-  <h2>렌터카: 허츠 (호놀룰루 공항)</h2>
-  <table class="stack">
-    <tbody>
-      <tr><th>받기·반납</th><td data-l="일정">1/29(금) 10:00 받기 → 2/1(월) 09:00 반납, 모두 호놀룰루 공항 지점</td></tr>
-      <tr><th>차</th><td data-l="차">소형 SUV(쉐보레 트랙스급) · 주행거리 무제한. 큰 캐리어 2개는 대개 들어가지만 빠듯하면 뒷좌석에 실어요.</td></tr>
-      <tr><th>보험</th><td data-l="보험">자차 면책(LDW), 추가 대인·대물 책임(LIS · 한도 $30만), 탑승자 상해·휴대품(PAI/PEC) 모두 포함</td></tr>
-      <tr><th>금액</th><td data-l="금액">총 $316.59 (약 43만 원)</td></tr>
-      <tr><th>챙길 것</th><td data-l="챙길 것">한국 운전면허증 + 국제운전면허증 + 여권 + 운전자 본인 명의 신용카드</td></tr>
-    </tbody>
-  </table>
-  <p class="links"><a class="lbtn" href="https://www.hertz.co.kr/kr/ko/reservation/manage">🚗 허츠 예약 조회·변경</a> <a class="lbtn lbtn2" href="https://www.google.com/maps/search/?api=1&query=Hertz+Honolulu+Airport+HNL">📍 허츠 공항 지점 지도</a></p>
-  <p class="meta">예약번호는 공개 페이지라 적지 않았어요. 조회할 때 예약 확인 메일의 예약번호와 성(영문)을 넣으세요.</p>
-  <div class="note"><p><b>팁:</b> 입국 심사와 짐 찾기에 1시간쯤 걸려서 실제로 차를 받는 건 11시 전후예요. 예약에 도착 항공편(KE053)을 넣어 두면 늦어도 차를 잡아 둬요. 연료를 채워서 반납해야 하는지는 예약 조건에서 확인하세요.</p></div>
-</section>
-
-<section>
-  <h2>일정</h2>
-  <p class="sub">정해진 코스만 적었어요. <a href="map.html"><b>🗺️ 지도로 코스 보기</b></a></p>
-  <div class="days">
-    <div class="day"><b>1/29(금)</b><div><p><b>도착 · 서쪽 해안</b> — 09:40 도착 → 10:30 허츠 차 받기 → 11:00 코올리나 라군 산책 → 11:45 점심 <a href="https://www.opentable.com/monkeypod-kitchen-ko-olina">몽키팟 키친</a> → 13:00 마카하 해변까지 해안 드라이브(14:15 돌아서기) → 15:15 <b>장보기</b>(푸드랜드 팜스 알라모아나 · 물·간식·맥주·포케·무스비, 맥주는 여권 필요) → 15:45 숙소 도착 · <b>16:00 체크인</b> → 17:45 쿠히오 비치 해넘이(약 18:20) → 18:30 <b>저녁 포장</b> 후보 두 곳 중 하나: <a href="https://toast.app/r/thai-tacos-waikiki-208a-kapuni-street/order">타이 타코스 @와이키키</a>(걸어서 5분) 또는 <a href="https://maps.app.goo.gl/aNsB2ggoe1ZjbpW48">다 크리스피 칙피</a>(걸어서 3분) → 방에서 맥주와 편하게</p><p class="src" style="margin-top:4px">짐은 트렁크에 넣어 안 보이게. 서쪽 해안 공원은 차량털이가 잦아 차가 보이는 곳에만 잠깐 세워요.</p></div></div>
-    <div class="day"><b>1/30(토)</b><div><p><b>동쪽·북쪽 해안 한 바퀴</b> — 07:30 <b>아침: 치즈버거 인 파라다이스</b>(걸어서 2분 · 해변 맞은편) → 09:00 숙소에서 차로 출발 → 09:20 누우아누 팔리 전망대 → 10:00 <b>카일루아 비치</b> → 11:45 쿠알로아 공원(모자섬 전망) → 12:30 <b>새우 트럭 점심</b>(카후쿠 · 지오반니 또는 후미스) → 14:10 할레이바 마을 셰이브아이스 → 16:00 숙소 휴식 → 17:00 <b><a href="https://locations.thecheesecakefactory.com/hi/honolulu-68.html">치즈케이크 팩토리</a></b>(걸어서 12분 · 예약 없이 대기) → 18:20 해변길 해넘이</p><p class="src" style="margin-top:4px">운전은 하루 약 3시간. 팔리 전망대는 바람이 세서 겉옷을 챙기고, 새우 트럭은 물티슈를 챙기세요. 영업시간은 출발 전에 다시 확인하세요.</p></div></div>
-    <div class="day"><b>1/31(일)</b><p>08:00 <b>아침: <a href="https://www.opentable.com/r/goofy-cafe-and-dine-waikiki-beach-honolulu">구피 카페 &amp; 다인</a></b>(걸어서 4분 · 예약 권장) → 나머지 코스 미정 · 렌터카 사용 가능 · 10:40 오는 편 좌석 잡기 알림</p></div>
-    <div class="day"><b>2/1(월)</b><p>아침 8시쯤 숙소 출발 → <b>09:00 공항에서 렌터카 반납</b> → 11:40 KE054 출발 → 2/2(화) 17:35 인천 도착</p></div>
+<section id="must">
+  <h2>꼭 갈 곳</h2>
+  <div class="card">
+    <div class="must"><span class="e">🍰</span><div class="x"><b>치즈케이크 팩토리</b><span>와이키키 로열 하와이안 센터</span></div><span class="pill ok">1/30 저녁</span></div>
+    <div class="must"><span class="e">🏖️</span><div class="x"><b>카일루아 비치</b><span>동쪽 해안</span></div><span class="pill ok">1/30</span></div>
+    <div class="must"><span class="e">🦐</span><div class="x"><b>새우 트럭</b><span>북쪽 해안 카후쿠</span></div><span class="pill ok">1/30</span></div>
   </div>
 </section>
 
-<section>
-  <h2>꼭 갈 곳 (코스 짤 때 넣기)</h2>
-  <ul class="plain">
-    <li><b>치즈케이크 팩토리</b> 한 번 — 와이키키 로열 하와이안 센터 안 <span class="done">1/30 저녁 배정</span></li>
-    <li><b>카일루아 비치</b> — 동쪽 해안 <span class="done">1/30 배정</span></li>
-    <li><b>새우 트럭</b> — 북쪽 해안 카후쿠 쪽이 유명 <span class="done">1/30 배정</span></li>
-  </ul>
-</section>
-
-<section>
+<section id="todo">
   <h2>출발 전 할 일</h2>
-  <ul class="plain check">
-    <li><span class="todo">할 일</span> <b>미국 전자여행허가(ESTA)</b> 두 분 모두 신청. 늦어도 출발 72시간 전까지, 여유 있게 미리 하세요.</li>
-    <li><span class="todo">할 일</span> <b>국제운전면허증</b> 발급(운전하실 분). 한국 면허증·여권과 같이 챙기세요.</li>
-    <li><span class="todo">할 일</span> 에어비앤비 호스트에게 <b>주차·짐 보관·체크아웃</b> 문의.</li>
-    <li><span class="todo">할 일</span> 허츠 예약에 <b>도착 항공편(KE053)</b> 넣기.</li>
-    <li><span class="done">완료</span> 항공 · 숙소 · 렌터카 예약.</li>
-  </ul>
+  <div class="card">
+    <ul class="check">
+      <li><span class="bx"></span><span class="tx"><b>미국 전자여행허가(ESTA)</b> 두 분 모두 신청 — 늦어도 출발 72시간 전, 여유 있게 미리</span></li>
+      <li><span class="bx"></span><span class="tx"><b>국제운전면허증</b> 발급 (운전하실 분) — 한국 면허증·여권과 같이</span></li>
+      <li><span class="bx"></span><span class="tx"><b>오는 편 내 좌석</b> 잡기 — 하와이 1/31 10:40 알림</span></li>
+      <li><span class="bx"></span><span class="tx">에어비앤비 호스트에게 <b>주차·짐 보관·체크아웃</b> 문의</span></li>
+      <li><span class="bx"></span><span class="tx">허츠 예약에 <b>도착 항공편(KE053)</b> 넣기</span></li>
+      <li class="done"><span class="bx"></span><span class="tx">항공 · 숙소 · 렌터카 예약</span></li>
+      <li class="done"><span class="bx"></span><span class="tx">가는 편 좌석 · 어머니 오는 편 좌석(11H)</span></li>
+    </ul>
+  </div>
 </section>
 
 <footer>
-  <p>2026-12-22(화) 정리. 여행지를 고르기 전에 만든 하와이·괌·오키나와 비교 자료는 <a href="compare.html" class="back">비교 페이지</a>에 그대로 남겨 두었어요.</p>
+  고르기 전에 만든 하와이·괌·오키나와 비교 자료는 <a href="compare.html">비교 페이지</a>에 남겨 두었어요.
 </footer>
 </div>
+<script>
+(function(){
+  var d=Math.ceil((new Date(2027,0,29)-new Date(new Date().toDateString()))/86400000), el=document.getElementById('dday');
+  if(d>0) el.textContent='출발까지 D-'+d; else if(d===0) el.textContent='오늘 출발!'; else if(d>-5) el.textContent='여행 중 🌺';
+})();
+</script>
 </body>
 </html>
