@@ -117,6 +117,7 @@
   [data-theme="dark"] .popup-note{color:#b8b2a8}
   [data-theme="dark"] .leaflet-container a.popup-info{background:#332d26;color:#f2ece0}
   .leaflet-container a.popup-link{background:var(--sunset);color:#fff;margin-right:0}
+  .stop.alt-row{border-top:1px dashed rgba(127,127,127,.35)}
 </style>
 </head>
 <body>
@@ -149,7 +150,8 @@ const DAYS = [
    {t:"3:15 PM", n:"Foodland Farms 알라모아나 (장보기 🛒)", m:"마카하서 약 1시간(금요일 오후 정체 감안). 알라모아나 센터 안 대형 마트, 센터 주차장 이용. 물·과일·간식·아침거리, 저녁에 드실 맥주도 여기서. 포케(무게로 판매)·무스비·도시락 같은 먹을거리도 같이 사서 저녁에 타코와 나눠 먹기. 맥주 계산 때 여권(신분증) 필요. 25분 정도", dest:"Foodland Farms Ala Moana, 1450 Ala Moana Blvd, Honolulu, HI 96814", lat:21.2906, lng:-157.8445},
    {t:"3:45 PM", n:"숙소 도착 · 4시 체크인", m:"알라모아나서 약 10분. 발레 주차 맡기고 짐·장본 것 내리기(맥주는 냉장고로). 4:00 체크인 후 낮잠은 1~2시간만(시차 적응)", dest:"2470 Kalakaua Ave, Honolulu, HI 96815", lat:21.2745, lng:-157.8238},
    {t:"5:45 PM", n:"쿠히오 비치 산책 · 해넘이", m:"숙소 바로 앞 바닷가. 해 지는 시각 약 6:20. 산책 마치고 저녁 포장하러", dest:"Kuhio Beach, Honolulu, HI 96815", lat:21.2752, lng:-157.8253},
-   {t:"6:30 PM", n:"Thai Tacos @Waikiki (저녁 포장 🌮)", m:"숙소 바로 뒤 쿠히오 거리 쪽 야외 푸드코트, 걸어서 약 5분. 태국식 타코·라이스 플레이트 포장해서 방에서 맥주와 편하게. 온라인(Toast)으로 미리 주문하고 찾으러 가면 기다림 없음. 영업시간은 출처가 엇갈려 출발 전 확인", dest:"Thai Tacos Waikiki, 208 A Kapuni St, Honolulu, HI 96815", link:"https://toast.app/r/thai-tacos-waikiki-208a-kapuni-street/order", linkLabel:"🧾 미리 주문(포장)", lat:21.2763, lng:-157.8231},
+   {t:"6:30 PM", n:"저녁 후보 ① Thai Tacos @Waikiki (포장 🌮)", m:"숙소 바로 뒤 쿠히오 거리 쪽 야외 푸드코트, 걸어서 약 5분. 태국식 타코·라이스 플레이트 포장해서 방에서 맥주와 편하게. 온라인(Toast)으로 미리 주문하고 찾으러 가면 기다림 없음. 영업시간은 출처가 엇갈려 출발 전 확인", dest:"Thai Tacos Waikiki, 208 A Kapuni St, Honolulu, HI 96815", link:"https://toast.app/r/thai-tacos-waikiki-208a-kapuni-street/order", linkLabel:"🧾 미리 주문(포장)", lat:21.2763, lng:-157.8231,
+     alts:[{n:"저녁 후보 ② Da Crispy Chickpea (포장)", m:"숙소서 걸어서 약 3분, 릴리우오칼라니 거리. 메뉴·가격·영업시간은 이번에 확인하지 못함 — 출발 전 구글 지도로 확인. 포장해서 방에서 맥주와 편하게", dest:"Da Crispy Chickpea, 140 Liliuokalani Ave, Honolulu, HI 96815", lat:21.2755, lng:-157.8228}]},
  ]},
  {d:2, label:"1/30", dow:"토", name:"동쪽·북쪽 해안 🦐", depart:"7:20 AM", prep:"🍳 아침은 걸어서 치즈버거 인 파라다이스로(약 2분) — 차는 숙소 발레에 그대로. 🌬️ 팔리 전망대는 바람이 세서 얇은 겉옷 필수. 수영복·비치타월·선크림·모자, 물, 새우 트럭용 물티슈. 운전 하루 약 3시간. 짐은 트렁크에 안 보이게", stops:[
    {t:"7:30 AM", n:"Cheeseburger in Paradise (아침 🍳)", m:"숙소서 걸어서 약 2분, 쿠히오 비치 바로 맞은편. 아침 7~11시 아침 특선(2026년 1월 후기 약 $10) — 팬케이크·달걀 요리 등. 영업 여부·시간은 출발 전 재확인", dest:"Cheeseburger in Paradise, 2500 Kalakaua Ave, Honolulu, HI 96815", lat:21.2738, lng:-157.8230},
@@ -373,6 +375,22 @@ function render(i,keepView){
       <div class="stop-name">${s.n}</div><div class="stop-note">${s.m}</div>${s.link?`<a class="row-link" href="${s.link}" target="_blank" onclick="event.stopPropagation()">${s.linkLabel||'🔗 링크'} ›</a>`:''}</div>`;
     row.onclick = ()=>{ map.setView([s.lat,s.lng],13,{animate:true}); mk.openPopup(); };
     sheet.appendChild(row);
+    // 같은 번호의 대안 후보(예: 저녁 후보 2곳) — 핀·목록 모두 같은 번호, 경로는 본 후보만
+    (s.alts||[]).forEach(a0=>{
+      const a = Object.assign({t:s.t}, a0);
+      const am = L.marker([a.lat,a.lng],{icon:pinIcon(color,label)}).addTo(map);
+      am.bindPopup(`<div class="popup-time">${a.t} · 같은 시간대 다른 후보</div><div class="popup-name">${a.n}</div>
+        <div class="popup-note">${a.m}</div>
+        <a class="popup-go" href="${gmaps(a)}" target="_blank">🚗 길찾기</a><a class="popup-go popup-info" href="${ginfo(a)}" target="_blank">ℹ️ 구글 정보보기</a>${a.link?`<a class="popup-go popup-link" href="${a.link}" target="_blank">${a.linkLabel||'🔗 링크'}</a>`:''}`);
+      markers.push(am); bounds.push([a.lat,a.lng]);
+      const ar = document.createElement('div');
+      ar.className = 'stop alt-row';
+      ar.innerHTML = `<div class="stop-num" style="background:${color}">${label}</div>
+        <div class="stop-body"><div class="stop-time">${a.t} <span class="stay">또는</span></div>
+        <div class="stop-name">${a.n}</div><div class="stop-note">${a.m}</div>${a.link?`<a class="row-link" href="${a.link}" target="_blank" onclick="event.stopPropagation()">${a.linkLabel||'🔗 링크'} ›</a>`:''}</div>`;
+      ar.onclick = ()=>{ map.setView([a.lat,a.lng],15,{animate:true}); am.openPopup(); };
+      sheet.appendChild(ar);
+    });
     const timeEl = row.querySelector('.stop-time');
     const next = list[idx+1];
     if(s.isHome) timeEl.innerHTML = `${s.t} <span class="stay">출발</span>`;
