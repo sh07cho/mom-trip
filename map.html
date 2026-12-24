@@ -180,7 +180,7 @@ const DAYS = [
  {d:0, label:"1/29", dow:"금", name:"출발 ✈️", stops:[
    {t:"6:00 PM", n:"인천공항 제2여객터미널 도착", m:"대한항공은 2터미널! 출발 약 3시간 전 도착 권장. 여권 2개·ESTA 승인 확인. 비즈니스(프레스티지) 전용 체크인 카운터에서 수하물 부치기 — 우선 수하물 태그 확인. 어머니가 만 70세 이상이면 교통약자 우대출구(동반 1인 포함)로 출국 심사 줄을 줄일 수 있음", dest:"인천국제공항 제2여객터미널", lat:37.4692, lng:126.4505},
    {t:"7:00 PM", n:"대한항공 프레스티지 라운지", m:"출국 심사 뒤 라운지에서 가벼운 저녁·화장실·휴식. 기내에서 바로 주무실 수 있게 여기서 식사를 해 두면 좋음. 탑승구 번호는 탑승권·전광판으로 확인", dest:"인천국제공항 제2여객터미널 대한항공 라운지", lat:37.4677, lng:126.4517},
-   {t:"8:15 PM", n:"탑승 (KE053)", m:"보통 출발 30~40분 전 탑승 시작 — 비즈니스는 먼저 탑승. 787-10 프레스티지 스위트 2.0 — 미닫이 문은 있지만 비행 중엔 열어 둠(승인 대기 · 2026-11 기준). 기종은 당일 바뀔 수 있음. 좌석 번호는 예약 화면에서 확인", dest:"인천국제공항 제2여객터미널", lat:37.4700, lng:126.4480},
+   {t:"8:15 PM", n:"탑승 (KE053)", m:"보통 출발 30~40분 전 탑승 시작 — 비즈니스는 먼저 탑승. 787-10 프레스티지 스위트 2.0 — 미닫이 문은 있지만 비행 중엔 열어 둠(승인 대기 · 2026-11 기준). 기종은 당일 바뀔 수 있음. 좌석은 12A(창가)·12D(통로)", dest:"인천국제공항 제2여객터미널", lat:37.4700, lng:126.4480},
    {t:"8:50 PM", n:"KE053 출발 → 호놀룰루 9:40 AM", m:"비행 7시간 50분. 하와이는 한국보다 19시간 늦어서 같은 날 1/29 아침에 도착. 기내에서 최대한 주무시면 첫날이 편함. 도착 후 코스는 1/29 도착 탭", dest:"인천국제공항 제2여객터미널", lat:37.4706, lng:126.4460},
  ]},
  {d:1, label:"1/29", dow:"금", name:"도착 · 서쪽 해안 🌊", stops:[
@@ -228,20 +228,22 @@ const FOOD_CATS = {
 
 // ── 지도 ──
 const map = L.map('map',{zoomControl:false, attributionControl:true});
-const BASE_LIGHT = 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png';
-const BASE_DARK  = 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png';
-const ATTR = '© OpenStreetMap · © CARTO';
+// 키 없이 쓰는 지도(에스리). 2026-12-24 CARTO 가 «API key required» 를 띄워 교체
+const ESRI='https://server.arcgisonline.com/ArcGIS/rest/services/';
+const BASE_LIGHT = [ESRI+'World_Street_Map/MapServer/tile/{z}/{y}/{x}'];
+const BASE_DARK  = [ESRI+'Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', ESRI+'Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}'];
+const ATTR = '© Esri';
 let baseLayer = null, satOn = false;
 const satLayers = [
   L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{attribution:'© Esri',maxZoom:19}),
   L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{maxZoom:19}),
 ];
 function setBase(){
-  if(baseLayer) map.removeLayer(baseLayer);
+  if(baseLayer) baseLayer.forEach(l=>map.removeLayer(l));
   satLayers.forEach(l=>map.removeLayer(l));
   if(satOn){ satLayers.forEach(l=>l.addTo(map)); baseLayer=null; return; }
   const dark = document.documentElement.dataset.theme==='dark';
-  baseLayer = L.tileLayer(dark?BASE_DARK:BASE_LIGHT,{attribution:ATTR,subdomains:'abcd',maxZoom:20}).addTo(map);
+  baseLayer = (dark?BASE_DARK:BASE_LIGHT).map((u,k)=>L.tileLayer(u,{attribution:k?'':ATTR,maxZoom:19,maxNativeZoom:dark?16:19}).addTo(map));
 }
 setBase();
 const syncNear=()=>document.getElementById('map').classList.toggle('near', map.getZoom()>=17);
