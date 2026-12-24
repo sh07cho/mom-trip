@@ -156,6 +156,9 @@ footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line);paddin
 .todo{color:var(--warn);font-weight:700}
 .back{display:inline-block;margin-top:6px;color:var(--sea)}
 @media (max-width:680px){.tl .day{grid-template-columns:1fr}}
+  .links{margin:10px 0 4px;display:flex;flex-wrap:wrap;gap:8px}
+  .lbtn{display:inline-block;padding:9px 14px;border-radius:10px;background:#0b7285;color:#fff !important;font-weight:700;font-size:14px;text-decoration:none}
+  .lbtn2{background:#efe9dd;color:#3a3226 !important}
 </style>
 </head>
 <body>
@@ -173,8 +176,8 @@ footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line);paddin
   <table class="stack">
     <tbody>
       <tr><th>항공 <span class="done">예약 완료</span></th><td data-l="가는 편">KE053 · 1/29(금) 인천 20:50 → 호놀룰루 09:40 (같은 날 아침 도착, 7시간 50분)<br>KE054 · 2/1(월) 호놀룰루 11:40 → 2/2(화) 인천 17:35 (10시간 55분)</td></tr>
-      <tr><th>숙소 <span class="done">예약 완료</span></th><td data-l="숙소">와이키키 비치 타워 에어비앤비 · 1/29(금)~2/1(월) 3박 · 성인 2명 · <b>체크인 16:00</b></td></tr>
-      <tr><th>렌터카 <span class="done">예약 완료</span></th><td data-l="렌터카">허츠 · 호놀룰루 공항에서 받고 공항 반납 · 1/29(금) 10:00 → 2/1(월) 09:00 (3일) · 소형 SUV(쉐보레 트랙스급) · 보험 3종 포함 $316.59 (약 43만 원)</td></tr>
+      <tr><th>숙소 <span class="done">예약 완료</span></th><td data-l="숙소">와이키키 비치 타워 에어비앤비 · 1/29(금)~2/1(월) 3박 · 성인 2명 · <b>체크인 16:00</b> · <a href="https://www.airbnb.co.kr/rooms/1770444278221813297">숙소 페이지</a></td></tr>
+      <tr><th>렌터카 <span class="done">예약 완료</span></th><td data-l="렌터카">허츠 · 호놀룰루 공항에서 받고 공항 반납 · 1/29(금) 10:00 → 2/1(월) 09:00 (3일) · 소형 SUV(쉐보레 트랙스급) · 보험 3종 포함 $316.59 (약 43만 원) · <a href="https://www.hertz.co.kr/kr/ko/reservation/manage">예약 조회</a></td></tr>
       <tr><th>날씨</th><td data-l="날씨">낮 약 26~27°C, 아침저녁 약 19°C. 비가 와도 대개 짧게 지나가요. 얇은 겉옷 하나 챙기세요.</td></tr>
     </tbody>
   </table>
@@ -201,7 +204,8 @@ footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line);paddin
   <div class="opt pick"><div class="body">
     <h4>와이키키 비치 타워 · 2470 Kalakaua Ave</h4>
     <p>1/29(금) 16:00 체크인 → 2/1(월) 체크아웃 · 3박 · 성인 2명. 쿠히오 비치 바로 앞이라 해변 산책이 쉬워요.</p>
-    <p class="meta"><a href="https://www.airbnb.co.kr/rooms/1770444278221813297">숙소 페이지</a> · <a href="https://www.google.com/maps/search/?api=1&query=Aston+Waikiki+Beach+Tower+2470+Kalakaua+Ave+Honolulu">Google 지도</a></p>
+    <p class="links"><a class="lbtn" href="https://www.airbnb.co.kr/rooms/1770444278221813297">🏠 에어비앤비 숙소 페이지</a></p>
+    <p class="meta"><a href="https://www.google.com/maps/search/?api=1&query=Aston+Waikiki+Beach+Tower+2470+Kalakaua+Ave+Honolulu">Google 지도</a></p>
   </div></div>
   <div class="note">
     <p><b>호스트에게 미리 물어볼 것</b></p>
@@ -224,6 +228,8 @@ footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line);paddin
       <tr><th>챙길 것</th><td data-l="챙길 것">한국 운전면허증 + 국제운전면허증 + 여권 + 운전자 본인 명의 신용카드</td></tr>
     </tbody>
   </table>
+  <p class="links"><a class="lbtn" href="https://www.hertz.co.kr/kr/ko/reservation/manage">🚗 허츠 예약 조회·변경</a> <a class="lbtn lbtn2" href="https://www.google.com/maps/search/?api=1&query=Hertz+Honolulu+Airport+HNL">📍 허츠 공항 지점 지도</a></p>
+  <p class="meta">예약번호는 공개 페이지라 적지 않았어요. 조회할 때 예약 확인 메일의 예약번호와 성(영문)을 넣으세요.</p>
   <div class="note"><p><b>팁:</b> 입국 심사와 짐 찾기에 1시간쯤 걸려서 실제로 차를 받는 건 11시 전후예요. 예약에 도착 항공편(KE053)을 넣어 두면 늦어도 차를 잡아 둬요. 연료를 채워서 반납해야 하는지는 예약 조건에서 확인하세요.</p></div>
 </section>
 
