@@ -56,6 +56,8 @@
   .tab small{display:block;font-size:11.5px;color:var(--ink-2);font-weight:500;margin-top:2px}
   .tab.on{background:var(--day);color:#fff}
   .tab.on small{color:rgba(255,255,255,.85)}
+  .tab.home-tab{text-decoration:none;text-align:center;padding:8px 12px}
+  .tabs{padding-top:0}
   .tab.food{border:1.5px solid var(--orange)}
   .tab.food.on{background:var(--orange);border-color:var(--orange)}
 
@@ -159,17 +161,13 @@
 <div id="app">
   <div id="map"></div>
   <div class="topbar">
-    <div class="bar">
-      <a href="./" class="icon-btn back" aria-label="여행 정보 페이지로 돌아가기">‹</a>
-      <div class="ttl"><h1>🌺 엄마랑 오아후</h1><p>2027. 1/29 – 2/1 · 와이키키 비치 타워</p></div>
-      <button id="theme" class="icon-btn" aria-label="다크모드 전환">🌙</button>
-    </div>
-    <nav id="tabs" class="tabs"></nav>
+    <nav id="tabs" class="tabs"><a href="./" class="tab home-tab" aria-label="여행 정보 페이지로"><b>‹ 🌺</b><small>정보</small></a></nav>
   </div>
   <div class="fabs" id="fabs">
     <button class="fab" id="fab-loc" aria-label="내 위치"><span class="lbl">내 위치</span>📍</button>
     <button class="fab" id="fab-route" aria-label="경로 보기"><span class="lbl">경로</span>🧭</button>
     <button class="fab" id="fab-sat" aria-label="위성 사진"><span class="lbl">위성</span>🛰️</button>
+    <button class="fab" id="theme" aria-label="다크모드 전환">🌙</button>
   </div>
   <div id="sheet"><div id="grab"></div><div id="scroll"><div id="sheetbody"></div></div></div>
 </div>
@@ -335,8 +333,8 @@ function homeMarker(){
   markers.push(mk); return mk;
 }
 function setTabs(i){
-  document.querySelectorAll('.tab').forEach((b,j)=>b.classList.toggle('on', j===i));
-  const t=document.querySelectorAll('.tab')[i]; if(t) t.scrollIntoView({inline:'nearest',block:'nearest',behavior:'smooth'});
+  document.querySelectorAll('.tab:not(.home-tab)').forEach((b,j)=>b.classList.toggle('on', j===i));
+  const t=document.querySelectorAll('.tab:not(.home-tab)')[i]; if(t) t.scrollIntoView({inline:'nearest',block:'nearest',behavior:'smooth'});
 }
 
 // ── 일정 탭 ──
