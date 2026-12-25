@@ -23,7 +23,7 @@
   --bg:#101214; --card:#1b1e22; --soft:#24282d; --ink:#f2f4f6; --ink2:#b0b8c1; --ink3:#7c8590; --line:#2c3137;
   --sea:#4cc3d4; --sea-soft:#16343a; --coral:#ff6b76; --coral-soft:#3a1d20; --good:#4cd38a; --good-soft:#173326; --warn:#f2b84b; --warn-soft:#3a2d14; --shadow:none}
 *{box-sizing:border-box;margin:0;padding:0}
-html{background:var(--bg);-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:64px}
+html{background:var(--bg);-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:12px}
 body{background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
   font-size:16px;line-height:1.65;letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
 a{color:var(--sea);text-decoration:none;font-weight:600}
@@ -42,7 +42,7 @@ a{color:var(--sea);text-decoration:none;font-weight:600}
 .qa a:active{opacity:.8}
 
 /* 목차 */
-.toc{position:sticky;top:0;z-index:5;background:var(--bg);box-shadow:0 1px 0 var(--line);
+.toc{position:relative;background:var(--bg);
   margin:0 -16px;padding:10px 16px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
 .toc::-webkit-scrollbar{display:none}
 .toc a{flex:0 0 auto;background:var(--card);border:1px solid var(--line);color:var(--ink2);border-radius:999px;padding:6px 13px;font-size:14px;font-weight:600}
